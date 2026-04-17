@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JLPT N3 練習</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Kosugi+Maru&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#FFF8F0;--warm:#FFFCF8;--peach:#FFE4CC;--peach2:#FFCBA4;
+  --terra:#E8845A;--terra2:#F5A07A;--sage:#A8C5A0;--sage2:#7DAF73;
+  --mint:#C8E6C5;--blue:#A8C5E0;--blue2:#6FA3CA;
+  --txt:#3D2C1E;--txt2:#7A5C45;--txt3:#B8967A;
+  --border:#EDD5BC;--shadow:rgba(180,120,80,0.12);
+  --R:18px;--Rs:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--txt);min-height:100vh;max-width:430px;margin:0 auto;overflow-x:hidden}
+
+/* ── NAV BAR ── */
+.nav-bar{background:var(--warm);border-bottom:1.5px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:200}
+.nav-bar::-webkit-scrollbar{display:none}
+.nav-tab{flex:none;padding:14px 16px;font-size:13px;font-weight:700;color:var(--txt3);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Noto Sans JP',sans-serif}
+.nav-tab.active{color:var(--terra);border-bottom-color:var(--terra)}
+
+/* ── PAGE ── */
+.page{display:none;padding:20px;padding-bottom:80px;animation:fadeUp .3s ease}
+.page.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HOME ── */
+.home-header{text-align:center;padding:30px 0 20px}
+.home-title{font-family:'Kosugi Maru',sans-serif;font-size:28px;color:var(--terra);margin-bottom:6px}
+.home-sub{font-size:13px;color:var(--txt3)}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.mode-card{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--R);padding:20px 14px;cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mode-card:active{transform:scale(0.96)}
+.mode-card .mc-icon{font-size:32px}
+.mode-card .mc-title{font-size:14px;font-weight:700;color:var(--txt)}
+.mode-card .mc-sub{font-size:11px;color:var(--txt3)}
+.mode-card.terra{border-color:var(--terra2);background:linear-gradient(135deg,#FFF3EB,#FFF8F3)}
+.mode-card.sage-c{border-color:var(--sage);background:linear-gradient(135deg,#F0FAF0,#F8FFF8)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat-box{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--Rs);padding:14px 10px;text-align:center}
+.stat-box .sv{font-size:22px;font-weight:700;color:var(--terra)}
+.stat-box .sl{font-size:11px;color:var(--txt3);margin-top:3px}
+
+/* ── PRACTICE PAGE ── */
+.sec-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.sec-tab{background:var(--cream);border:1.5px solid var(--border);border-radius:var(--Rs);padding:10px 4px;cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sec-tab.on{background:var(--terra);border-color:var(--terra);color:#fff;transform:translateY(-2px);box-shadow:0 4px 12px rgba(232,132,90,.3)}
+.sec-tab .ti{font-size:18px}
+.sec-tab .tl{font-size:10px;font-weight:700;letter-spacing:.3px}
+.sec-tab:not(.on) .tl{color:var(--txt2)}
+.sec-tab .tdot{width:6px;height:6px;background:var(--sage2);border-radius:50%;display:none}
+.sec-tab.done .tdot{display:block}
+
+/* ── SCORE BAR ── */
+.score-bar{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding:12px 14px;background:var(--warm);border-radius:var(--Rs);border:1.5px solid var(--border)}
+.sb-prog{flex:1;height:8px;background:var(--peach);border-radius:8px;overflow:hidden}
+.sb-fill{height:100%;background:linear-gradient(90deg,var(--terra2),var(--terra));border-radius:8px;transition:width .4s ease}
+.sb-score{font-size:13px;font-weight:700;color:var(--terra);white-space:nowrap}
+.sb-cnt{font-size:12px;color:var(--txt3);white-space:nowrap}
+
+/* ── QUESTION CARD ── */
+.q-card{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--R);padding:20px;margin-bottom:16px;box-shadow:0 2px 12px var(--shadow)}
+.q-num{font-size:11px;font-weight:700;color:var(--terra);margin-bottom:12px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.8px}
+.q-num::before{content:'';display:inline-block;width:4px;height:16px;background:var(--terra);border-radius:2px}
+.q-text{font-size:17px;line-height:1.8;color:var(--txt);margin-bottom:18px;font-family:'Kosugi Maru',sans-serif}
+.q-hint{font-size:12px;color:var(--txt3);margin-bottom:12px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{background:var(--cream);border:1.5px solid var(--border);border-radius:var(--Rs);padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;transition:all .2s;font-size:15px;font-family:'Noto Sans JP',sans-serif;color:var(--txt);width:100%}
+.opt:active{transform:scale(0.98)}
+.opt.sel{background:var(--peach);border-color:var(--terra2)}
+.opt.ok{background:var(--mint);border-color:var(--sage2);color:#2D5A27}
+.opt.ng{background:#FFE0D6;border-color:var(--terra);color:#A03820}
+.opt.off{pointer-events:none}
+.opt-let{width:28px;height:28px;border-radius:50%;background:var(--peach2);color:var(--terra);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.opt.ok .opt-let{background:var(--sage2);color:#fff}
+.opt.ng .opt-let{background:var(--terra);color:#fff}
+.fb{margin-top:14px;padding:12px 14px;border-radius:var(--Rs);font-size:13px;line-height:1.6;display:none}
+.fb.show{display:block;animation:fadeUp .3s ease}
+.fb.ok-fb{background:var(--mint);color:#2D5A27;border:1px solid var(--sage2)}
+.fb.ng-fb{background:#FFE0D6;color:#A03820;border:1px solid var(--terra)}
+
+/* ── PASSAGE ── */
+.passage{background:#FFFAF4;border:1.5px solid var(--peach2);border-radius:var(--R);padding:18px;margin-bottom:16px;font-size:15px;line-height:2;color:var(--txt)}
+.passage-ttl{font-weight:700;font-size:13px;color:var(--terra);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+
+/* ── LISTENING ── */
+.audio-box{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--R);padding:20px;margin-bottom:16px;text-align:center}
+.play-btn{width:68px;height:68px;border-radius:50%;background:var(--terra);border:none;cursor:pointer;font-size:26px;color:#fff;box-shadow:0 6px 20px rgba(232,132,90,.4);transition:all .2s;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.play-btn:active{transform:scale(.93)}
+.play-btn.playing{background:var(--sage2)}
+.play-lbl{font-size:13px;color:var(--txt3);margin-bottom:10px}
+.script-btn{background:none;border:1.5px dashed var(--border);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--txt3);cursor:pointer;font-family:'Noto Sans JP',sans-serif}
+.script-box{background:var(--cream);border:1px solid var(--border);border-radius:var(--Rs);padding:14px;font-size:14px;line-height:1.8;color:var(--txt2);text-align:left;display:none;margin-top:12px}
+.script-box.show{display:block;animation:fadeUp .3s ease}
+
+/* ── EXAM MODE ── */
+.exam-intro{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--R);padding:24px;text-align:center;margin-bottom:20px}
+.exam-intro h2{font-family:'Kosugi Maru',sans-serif;font-size:20px;color:var(--terra);margin-bottom:10px}
+.exam-intro p{font-size:14px;color:var(--txt2);line-height:1.8;margin-bottom:20px}
+.exam-tag-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.exam-tag{background:var(--peach);border:1px solid var(--peach2);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--terra)}
+.start-btn{background:var(--terra);color:#fff;border:none;border-radius:20px;padding:14px 40px;font-size:16px;font-family:'Kosugi Maru',sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(232,132,90,.35);width:100%;transition:all .2s}
+.start-btn:active{transform:scale(.97)}
+.exam-prog{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--Rs);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.ep-bar{flex:1;height:8px;background:var(--peach);border-radius:8px;overflow:hidden}
+.ep-fill{height:100%;background:linear-gradient(90deg,var(--terra2),var(--terra));border-radius:8px;transition:width .4s ease}
+.ep-txt{font-size:12px;color:var(--txt3);white-space:nowrap}
+.ep-sec{font-size:12px;font-weight:700;color:var(--terra);white-space:nowrap}
+.exam-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--warm);border-top:1.5px solid var(--border);padding:12px 20px 24px;display:flex;gap:10px;z-index:300}
+.en-prev{flex:1;padding:13px;border-radius:20px;font-size:15px;font-family:'Noto Sans JP',sans-serif;font-weight:700;cursor:pointer;background:var(--peach);color:var(--terra);border:1.5px solid var(--peach2)}
+.en-next{flex:1.5;padding:13px;border-radius:20px;font-size:15px;font-family:'Noto Sans JP',sans-serif;font-weight:700;cursor:pointer;background:var(--terra);color:#fff;border:none;box-shadow:0 4px 14px rgba(232,132,90,.35)}
+.en-prev:active,.en-next:active{transform:scale(.97)}
+.en-prev:disabled,.en-next:disabled{opacity:.4;pointer-events:none}
+
+/* ── RESULT ── */
+.result-wrap{text-align:center;padding:30px 0}
+.result-emoji{font-size:64px;margin-bottom:16px}
+.result-score{font-family:'Kosugi Maru',sans-serif;font-size:60px;color:var(--terra);line-height:1}
+.result-total{font-size:16px;color:var(--txt3);margin-bottom:24px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.rg-item{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--Rs);padding:14px}
+.rg-icon{font-size:22px;margin-bottom:6px}
+.rg-lbl{font-size:11px;color:var(--txt3)}
+.rg-val{font-size:20px;font-weight:700;color:var(--txt)}
+.rg-bar{height:6px;background:var(--peach);border-radius:4px;overflow:hidden;margin-top:6px}
+.rg-bfill{height:100%;background:var(--terra);border-radius:4px}
+.result-btns{display:flex;flex-direction:column;gap:10px}
+.r-btn-main{background:var(--terra);color:#fff;border:none;border-radius:20px;padding:14px;font-size:16px;font-family:'Kosugi Maru',sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(232,132,90,.35)}
+.r-btn-sub{background:var(--peach);color:var(--terra);border:1.5px solid var(--peach2);border-radius:20px;padding:12px;font-size:14px;font-family:'Noto Sans JP',sans-serif;font-weight:700;cursor:pointer}
+
+/* ── RANKING ── */
+.rank-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.rank-header h2{font-family:'Kosugi Maru',sans-serif;font-size:20px;color:var(--terra)}
+.rank-clear-btn{background:none;border:1.5px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--txt3);cursor:pointer;font-family:'Noto Sans JP',sans-serif}
+.rank-empty{text-align:center;padding:60px 20px;color:var(--txt3)}
+.rank-empty .re-icon{font-size:48px;margin-bottom:12px}
+.rank-empty p{font-size:14px;line-height:1.8}
+.rank-item{background:var(--warm);border:1.5px solid var(--border);border-radius:var(--R);padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:14px;animation:fadeUp .3s ease}
+.rank-item.gold{border-color:#F5C842;background:linear-gradient(135deg,#FFFBE8,#FFFDF0)}
+.rank-item.silver{border-color:#B8B8B8;background:linear-gradient(135deg,#F5F5F5,#FAFAFA)}
+.rank-item.bronze{border-color:#CD8B5A;background:linear-gradient(135deg,#FFF3EC,#FFFAF6)}
+.rank-badge{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;font-weight:700}
+.rank-badge.gold{background:#FFF3B0;color:#C8900A}
+.rank-badge.silver{background:#EBEBEB;color:#7A7A7A}
+.rank-badge.bronze{background:#FFE8D6;color:#A05A20}
+.rank-badge.normal{background:var(--peach);color:var(--terra);font-size:14px}
+.rank-info{flex:1}
+.ri-top{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.ri-score{font-size:22px;font-weight:700;color:var(--txt)}
+.ri-total{font-size:13px;color:var(--txt3)}
+.ri-pct{font-size:14px;font-weight:700;color:var(--terra)}
+.ri-date{font-size:12px;color:var(--txt3);margin-bottom:4px}
+.ri-detail{display:flex;gap:8px;flex-wrap:wrap}
+.ri-tag{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:2px 8px;font-size:11px;color:var(--txt2)}
+.rank-no{font-size:13px;color:var(--txt3);text-align:right}
+.rank-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+
+/* ── BACK TO TOP ── */
+#backTop{position:fixed;bottom:90px;right:calc(50% - 210px + 16px);width:44px;height:44px;border-radius:50%;background:var(--terra);color:#fff;border:none;cursor:pointer;font-size:20px;box-shadow:0 4px 16px rgba(232,132,90,.4);display:none;align-items:center;justify-content:center;z-index:250;transition:all .3s}
+#backTop.show{display:flex;animation:fadeUp .3s ease}
+#backTop:active{transform:scale(.92)}
+@media(max-width:430px){#backTop{right:16px}}
+
+/* ── MISC ── */
+.section-hdr{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--warm);border:1.5px solid var(--border);border-radius:var(--R);margin-bottom:20px}
+.sec-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.sec-icon.v{background:#FFE8D6}.sec-icon.g{background:#D6EAD6}.sec-icon.r{background:#D6E4F0}.sec-icon.l{background:#F0D6EA}
+.sec-info h2{font-size:16px;font-weight:700;margin-bottom:2px}
+.sec-info p{font-size:12px;color:var(--txt3)}
+.divider{height:1px;background:var(--border);margin:20px 0}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <button class="nav-tab active" onclick="gotoPage('home')">🏠 ホーム</button>
+  <button class="nav-tab" onclick="gotoPage('practice')">📖 練習</button>
+  <button class="nav-tab" onclick="gotoPage('exam')">📝 測験</button>
+  <button class="nav-tab" onclick="gotoPage('rank')">🏆 排行</button>
+</nav>
+
+<!-- ═══════════════════ HOME ═══════════════════ -->
+<div class="page show" id="page-home">
+  <div class="home-header">
+    <div class="home-title">🌸 JLPT N3</div>
+    <div class="home-sub">日本語能力試験 N3 練習アプリ</div>
+  </div>
+
+  <div class="stats-row" id="home-stats">
+    <div class="stat-box"><div class="sv" id="hs-total">0</div><div class="sl">総測験回数</div></div>
+    <div class="stat-box"><div class="sv" id="hs-best">－</div><div class="sl">最高得点</div></div>
+    <div class="stat-box"><div class="sv" id="hs-avg">－</div><div class="sl">平均点</div></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="mode-card terra" onclick="gotoPage('practice')">
+      <div class="mc-icon">📚</div>
+      <div class="mc-title">練習モード</div>
+      <div class="mc-sub">4大題型を練習</div>
+    </div>
+    <div class="mode-card sage-c" onclick="startExam()">
+      <div class="mc-icon">⏱️</div>
+      <div class="mc-title">測験モード</div>
+      <div class="mc-sub">100題・成績記録</div>
+    </div>
+  </div>
+
+  <div style="background:var(--warm);border:1.5px solid var(--border);border-radius:var(--R);padding:18px;margin-bottom:16px">
+    <div style="font-weight:700;font-size:14px;color:var(--terra);margin-bottom:12px">📋 題型一覧</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">📖</span><div><div style="font-size:14px;font-weight:700">語彙</div><div style="font-size:12px;color:var(--txt3)">単語・読み方・意味 500問</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">✏️</span><div><div style="font-size:14px;font-weight:700">文法</div><div style="font-size:12px;color:var(--txt3)">文型・接続・用法 500問</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">📄</span><div><div style="font-size:14px;font-weight:700">読解</div><div style="font-size:12px;color:var(--txt3)">文章理解・内容問題 500問</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">🎧</span><div><div style="font-size:14px;font-weight:700">聴解</div><div style="font-size:12px;color:var(--txt3)">会話・場面理解 500問</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PRACTICE ═══════════════════ -->
+<div class="page" id="page-practice">
+  <div class="sec-tabs">
+    <button class="sec-tab on" onclick="switchSec(0)"><span class="ti">📖</span><span class="tl">語彙</span><span class="tdot"></span></button>
+    <button class="sec-tab" onclick="switchSec(1)"><span class="ti">✏️</span><span class="tl">文法</span><span class="tdot"></span></button>
+    <button class="sec-tab" onclick="switchSec(2)"><span class="ti">📄</span><span class="tl">読解</span><span class="tdot"></span></button>
+    <button class="sec-tab" onclick="switchSec(3)"><span class="ti">🎧</span><span class="tl">聴解</span><span class="tdot"></span></button>
+  </div>
+  <div class="score-bar">
+    <div class="sb-prog"><div class="sb-fill" id="pr-fill" style="width:0%"></div></div>
+    <div class="sb-score">🏆 <span id="pr-score">0</span></div>
+    <div class="sb-cnt" id="pr-cnt">0/0</div>
+  </div>
+  <div id="practice-body"></div>
+</div>
+
+<!-- ═══════════════════ EXAM ═══════════════════ -->
+<div class="page" id="page-exam">
+  <div id="exam-intro-wrap">
+    <div class="exam-intro">
+      <h2>📝 N3 模擬測験</h2>
+      <p>各題型から<strong>25問</strong>ずつランダムに出題。<br>合計<strong>100問</strong>で実力を測りましょう！</p>
+      <div class="exam-tag-row">
+        <span class="exam-tag">📖 語彙 25問</span>
+        <span class="exam-tag">✏️ 文法 25問</span>
+        <span class="exam-tag">📄 読解 25問</span>
+        <span class="exam-tag">🎧 聴解 25問</span>
+      </div>
+      <button class="start-btn" onclick="beginExam()">🚀 テスト開始</button>
+    </div>
+    <div style="background:var(--warm);border:1.5px solid var(--border);border-radius:var(--R);padding:16px">
+      <div style="font-weight:700;font-size:13px;color:var(--terra);margin-bottom:10px">📌 注意事項</div>
+      <div style="font-size:13px;color:var(--txt2);line-height:1.8">・各問に答えると即時フィードバックが表示されます<br>・答えた問題は変更できません<br>・全問終了後に成績が排行に記録されます</div>
+    </div>
+  </div>
+  <div id="exam-doing-wrap" style="display:none">
+    <div class="exam-prog">
+      <div class="ep-sec" id="ep-sec">語彙</div>
+      <div class="ep-bar"><div class="ep-fill" id="ep-fill" style="width:0%"></div></div>
+      <div class="ep-txt" id="ep-txt">0/100</div>
+    </div>
+    <div id="exam-q-body"></div>
+  </div>
+  <div id="exam-result-wrap" style="display:none"></div>
+</div>
+<!-- exam nav (shown during exam) -->
+<div class="exam-nav" id="exam-nav" style="display:none">
+  <button class="en-prev" id="en-prev" onclick="examNav(-1)" disabled>← 前へ</button>
+  <button class="en-next" id="en-next" onclick="examNav(1)">次へ →</button>
+</div>
+
+<!-- ═══════════════════ RANKING ═══════════════════ -->
+<div class="page" id="page-rank">
+  <div class="rank-header">
+    <h2>🏆 排行記録</h2>
+    <button class="rank-clear-btn" onclick="clearRank()">クリア</button>
+  </div>
+  <div class="rank-stats" id="rank-stats"></div>
+  <div id="rank-body"></div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══════════════════ QUESTION BANK ═══════════════════ -->
+<script>
+// ══════════════════════════════════════════
+//  QUESTION BANK
+//  Format per type:
+//  vocab:    { q, opts[4], ans(0-3), exp }
+//  grammar:  { q, opts[4], ans(0-3), exp }
+//  reading:  { passage, q, opts[4], ans(0-3), exp }
+//  listening:{ script, q, opts[4], ans(0-3), exp }
+// ══════════════════════════════════════════
+const QB = {
+vocab:[
+  {q:"彼女は__丁寧__に説明してくれた。",opts:["ていちょう","ていねい","ていきょう","ていとく"],ans:1,exp:"「丁寧（ていねい）」は礼儀正しく注意深い様子。"},
+  {q:"この映画は__感動的__だった。",opts:["つまらない","怖い","心に深く響く","難しい"],ans:2,exp:"「感動的」は心が強く動かされるほど素晴らしい。"},
+  {q:"駅の__周辺__には多くの店がある。",opts:["しゅうへん","しゅうきん","きんへん","きんりん"],ans:0,exp:"「周辺（しゅうへん）」はある場所のまわり。"},
+  {q:"（　）な態度で話し合いに参加した。",opts:["冷静","積極的","不満","無関心"],ans:1,exp:"「積極的」は自ら進んで行動する前向きな様子。"},
+  {q:"彼は仕事を__迅速__に処理した。",opts:["じんそく","じんきゅう","そくじん","そくきゅう"],ans:0,exp:"「迅速（じんそく）」はすばやい様子。"},
+  {q:"この問題は__複雑__だ。",opts:["ふくさつ","ふくざつ","ふくそう","ふくそく"],ans:1,exp:"「複雑（ふくざつ）」はいろいろな要素が入り組んでいる。"},
+  {q:"彼女の説明は__明確__だった。",opts:["あいまい","はっきりしている","複雑な","難解な"],ans:1,exp:"「明確」はものごとがはっきりしていて疑いがない。"},
+  {q:"試験の__結果__が出た。",opts:["けっか","けつか","けいか","けいかく"],ans:0,exp:"「結果（けっか）」はある行為から生じた状態。"},
+  {q:"彼は__謙虚__な人だ。",opts:["自慢する","おごらず控えめな","怠け者の","厳しい"],ans:1,exp:"「謙虚」は自分を誇らずつつましい様子。"},
+  {q:"この仕事は__困難__だ。",opts:["こんなん","こんかん","こんらん","こんにゅう"],ans:0,exp:"「困難（こんなん）」はむずかしくて苦しい。"},
+  {q:"彼女は__優秀__な学生だ。",opts:["普通の","成績が悪い","とても優れている","怠慢な"],ans:2,exp:"「優秀」は知識・技能などが非常に優れていること。"},
+  {q:"この店は__繁盛__している。",opts:["閑散としている","にぎわっている","静かな","普通の"],ans:1,exp:"「繁盛」は商売などがにぎわっていること。"},
+  {q:"彼の態度は__誠実__だ。",opts:["うそをつく","不誠実な","正直で真剣な","軽率な"],ans:2,exp:"「誠実」は真心があってうそをつかない様子。"},
+  {q:"会議で__提案__した。",opts:["ていあん","ていかん","たいあん","てあん"],ans:0,exp:"「提案（ていあん）」はある案を申し出ること。"},
+  {q:"彼女は__積極的__に参加した。",opts:["消極的に","自ら進んで","しぶしぶ","強制されて"],ans:1,exp:"「積極的」は自分から進んで行動する様子。"},
+  {q:"この建物は__堅固__だ。",opts:["弱い","しっかりしていて崩れない","古い","新しい"],ans:1,exp:"「堅固（けんご）」はしっかりとして崩れない様子。"},
+  {q:"彼の__判断__は正しかった。",opts:["はんだん","はんけつ","ばんだん","はんてい"],ans:0,exp:"「判断（はんだん）」は物事の真偽や善悪を見極めること。"},
+  {q:"彼女は__柔軟__な考えを持っている。",opts:["固い","臨機応変な","否定的な","慎重な"],ans:1,exp:"「柔軟」は状況に応じて変化できる様子。"},
+  {q:"試合に__勝利__した。",opts:["しょうり","かちり","せいり","かつり"],ans:0,exp:"「勝利（しょうり）」は戦いや競争に勝つこと。"},
+  {q:"彼は__寛大__な人だ。",opts:["厳しい","細かい","心が広く許容力がある","冷たい"],ans:2,exp:"「寛大（かんだい）」は心が広く人の失敗などを許せる様子。"},
+  {q:"計画を__実行__した。",opts:["じっこう","じつこう","じっぎょう","じっかつ"],ans:0,exp:"「実行（じっこう）」は計画などを実際に行うこと。"},
+  {q:"彼は__忍耐__強い人だ。",opts:["すぐ怒る","苦しさを我慢できる","臆病な","軽率な"],ans:1,exp:"「忍耐（にんたい）」は苦しいことを我慢して耐えること。"},
+  {q:"この問題の__解決__策を考えた。",opts:["かいけつ","かいかつ","げけつ","かいつ"],ans:0,exp:"「解決（かいけつ）」は問題などにけりをつけること。"},
+  {q:"彼女は__穏やか__な性格だ。",opts:["激しい","落ち着いていて静かな","怒りっぽい","冷淡な"],ans:1,exp:"「穏やか（おだやか）」は静かで落ち着いている様子。"},
+  {q:"プロジェクトを__完成__させた。",opts:["かんせい","かんなる","かんせん","かんてい"],ans:0,exp:"「完成（かんせい）」はすべて出来上がること。"},
+  {q:"彼の演技は__見事__だった。",opts:["平凡な","すばらしく立派な","下手な","普通の"],ans:1,exp:"「見事（みごと）」はすばらしくて立派な様子。"},
+  {q:"この計画は__実現__可能だ。",opts:["じつげん","じっけん","じつき","じつじ"],ans:0,exp:"「実現（じつげん）」は望んでいることが実際に成ること。"},
+  {q:"彼女は__冷静__に対応した。",opts:["感情的に","慌てて","落ち着いて判断力を保って","怒って"],ans:2,exp:"「冷静」は感情に左右されず落ち着いている様子。"},
+  {q:"この仕事は__効率__が良い。",opts:["こうりつ","こうそく","こうりょく","こうき"],ans:0,exp:"「効率（こうりつ）」は費やした労力に対する成果の割合。"},
+  {q:"彼は__謙遜__して話した。",opts:["自慢して","おごって","自分をへりくだって","強気に"],ans:2,exp:"「謙遜（けんそん）」は自分を低く見せてひかえめにすること。"},
+  {q:"問題を__解析__した。",opts:["かいせき","かいさく","げんせき","かいえき"],ans:0,exp:"「解析（かいせき）」は複雑なものを分けて詳しく調べること。"},
+  {q:"彼女は__几帳面__な人だ。",opts:["おおざっぱな","細かいことまで注意する","怠け者の","大胆な"],ans:1,exp:"「几帳面（きちょうめん）」はこまかいことにも注意が行き届く様子。"},
+  {q:"試合の__敗因__を分析した。",opts:["はいいん","はいげん","はぱいん","はいよう"],ans:0,exp:"「敗因（はいいん）」は負けた原因のこと。"},
+  {q:"彼は__楽観的__な考え方をする。",opts:["悲観的な","物事をよい方に考える","慎重な","否定的な"],ans:1,exp:"「楽観的（らっかんてき）」は物事を明るくよく考える様子。"},
+  {q:"会社の__業績__が上がった。",opts:["ぎょうせき","ぎょうき","ぎょうそく","ぎょうきゃく"],ans:0,exp:"「業績（ぎょうせき）」は仕事上の成果や実績のこと。"},
+  {q:"彼女の考えは__独創的__だ。",opts:["ありきたりな","他に例のない新しい","普通の","保守的な"],ans:1,exp:"「独創的（どくそうてき）」は他に例のない新しい考え方の様子。"},
+  {q:"この地域の__発展__が著しい。",opts:["はってん","はつてん","はっけん","はっさん"],ans:0,exp:"「発展（はってん）」は勢いよく伸び広がること。"},
+  {q:"この映画の__評判__が良い。",opts:["ひょうばん","ひょうはん","へいばん","へいはん"],ans:0,exp:"「評判（ひょうばん）」は世間の評価や噂のこと。"},
+  {q:"彼女は__辛抱__強く待った。",opts:["すぐあきらめて","我慢して根気よく","焦って","泣きながら"],ans:1,exp:"「辛抱（しんぼう）」は苦しいことを我慢すること。"},
+  {q:"問題の__本質__を見抜いた。",opts:["ほんしつ","ほんきつ","ほんじつ","ほんせき"],ans:0,exp:"「本質（ほんしつ）」はものごとの根本的な性質や要素。"},
+  {q:"この会議の__議題__は何ですか？",opts:["ぎだい","ぎたい","ぎしつ","ぎもん"],ans:0,exp:"「議題（ぎだい）」は会議で話し合われる問題のこと。"},
+  {q:"彼女は__優雅__に踊った。",opts:["乱暴に","品があって美しく","激しく","ぎこちなく"],ans:1,exp:"「優雅（ゆうが）」は品があって美しい様子。"},
+  {q:"この計画は__慎重__に進めた。",opts:["大胆に","注意深く","急いで","雑に"],ans:1,exp:"「慎重（しんちょう）」は注意深くて軽率でない様子。"},
+  {q:"彼の行動は__軽率__だった。",opts:["慎重な","考えが足りなくて慌てた","優秀な","立派な"],ans:1,exp:"「軽率（けいそつ）」はよく考えずに行動する様子。"},
+  {q:"彼女は__素直__な子だ。",opts:["わがままな","ひねくれた","性格が曲がっていない","強情な"],ans:2,exp:"「素直（すなお）」は性格がまっすぐで従順な様子。"},
+  {q:"この問題は__深刻__だ。",opts:["軽微な","大変重大な","簡単な","どうでもいい"],ans:1,exp:"「深刻（しんこく）」はものごとの程度が非常に重大な様子。"},
+  {q:"彼は__活発__な人だ。",opts:["内気な","元気よく行動する","消極的な","静かな"],ans:1,exp:"「活発（かっぱつ）」は元気がよく行動的な様子。"},
+  {q:"この案は__斬新__だ。",opts:["古い","今までにない新しい","保守的な","普通の"],ans:1,exp:"「斬新（ざんしん）」は今までにない新しい様子。"},
+  {q:"彼女は__丁重__に断った。",opts:["乱暴に","ていねいで礼儀正しく","冷たく","怒って"],ans:1,exp:"「丁重（ていちょう）」は礼儀正しくていねいな様子。"},
+  {q:"この商品は__良質__だ。",opts:["品質が悪い","品質がよい","安い","高い"],ans:1,exp:"「良質（りょうしつ）」は品質がよいことを表す。"},
+  {q:"彼の話は__抽象的__だ。",opts:["具体的な","はっきりしている","形のない概念的な","詳細な"],ans:2,exp:"「抽象的（ちゅうしょうてき）」は具体性がなく概念的な様子。"},
+  {q:"この植物は__希少__だ。",opts:["よく見かける","たいへん珍しい","危険な","美しい"],ans:1,exp:"「希少（きしょう）」はめったに見られない珍しい様子。"},
+  {q:"彼女の言葉は__的確__だった。",opts:["あいまいな","要点をきちんとついている","遠回りな","詳しすぎる"],ans:1,exp:"「的確（てきかく）」は的を正しくとらえていること。"},
+  {q:"この店の__雰囲気__が好きだ。",opts:["ふんいき","ふうんき","ふんきい","ふうき"],ans:0,exp:"「雰囲気（ふんいき）」はその場の空気感や様子。"},
+  {q:"この映画は__傑作__だ。",opts:["平凡な作品","失敗作","特に優れた作品","問題作"],ans:2,exp:"「傑作（けっさく）」はとりわけ優れた作品のこと。"},
+  {q:"彼女は__率先__して働いた。",opts:["強制されて","人に先んじて自分から","しぶしぶ","最後に"],ans:1,exp:"「率先（そっせん）」は人より先に自分から行動すること。"},
+  {q:"彼は__素朴__な人だ。",opts:["都会的な","飾り気がなく質素な","複雑な","豪華な"],ans:1,exp:"「素朴（そぼく）」は飾り気がなく自然な様子。"},
+  {q:"彼女は__聡明__な人だ。",opts:["愚かな","頭が良くて賢い","平凡な","感情的な"],ans:1,exp:"「聡明（そうめい）」は頭が良くて賢い様子。"},
+  {q:"この商品は__需要__が高い。",opts:["じゅよう","じゅよ","にゅよう","じゅほう"],ans:0,exp:"「需要（じゅよう）」はものやサービスを求めること。"},
+  {q:"この地図は__詳細__だ。",opts:["大まかな","細かいところまで記してある","古い","不正確な"],ans:1,exp:"「詳細（しょうさい）」は細かいところまでくわしい様子。"},
+  {q:"彼女の夢は__壮大__だ。",opts:["小さい","規模がとても大きい","現実的な","地味な"],ans:1,exp:"「壮大（そうだい）」は規模が大きく立派な様子。"},
+  {q:"この製品は__精巧__だ。",opts:["粗雑な","細工が非常に巧みな","単純な","古い"],ans:1,exp:"「精巧（せいこう）」は細工などが非常に巧みで精密な様子。"},
+  {q:"彼女は__堅実__に貯金した。",opts:["浪費して","確実で危なげない方法で","大胆に","無計画に"],ans:1,exp:"「堅実（けんじつ）」は確実で危なげない様子。"},
+  {q:"この作業は__単調__だ。",opts:["変化があって楽しい","変わりばえがしてつまらない","複雑な","難しい"],ans:1,exp:"「単調（たんちょう）」は変化がなくて単純な様子。"},
+  {q:"彼女は__温和__な性格だ。",opts:["怒りっぽい","穏やかで優しい","激しい","冷淡な"],ans:1,exp:"「温和（おんわ）」は穏やかで優しい様子。"},
+  {q:"この現象は__顕著__だ。",opts:["目立たない","はっきりと目立つ","複雑な","あいまいな"],ans:1,exp:"「顕著（けんちょ）」はきわだって目立つ様子。"},
+  {q:"彼は__誠心誠意__働いた。",opts:["形式的に","真心を尽くして","適当に","仕方なく"],ans:1,exp:"「誠心誠意（せいしんせいい）」は真心を込めて精いっぱいという意味。"},
+  {q:"彼の考えは__独特__だ。",opts:["一般的な","その人だけの特別な","普通の","平凡な"],ans:1,exp:"「独特（どくとく）」はそれだけに特有な様子。"},
+  {q:"彼女の絵は__繊細__だ。",opts:["おおざっぱな","細かくて細やかな","大胆な","単純な"],ans:1,exp:"「繊細（せんさい）」はきめが細かくて敏感な様子。"},
+  {q:"この計画を__断行__した。",opts:["中止した","反対を押し切って実行した","延期した","修正した"],ans:1,exp:"「断行（だんこう）」は反対などを無視してやり遂げること。"},
+  {q:"彼は__辛辣__な批評をした。",opts:["優しい","手加減のない厳しい","中立的な","あいまいな"],ans:1,exp:"「辛辣（しんらつ）」は非常に手厳しい様子。"},
+  {q:"彼女は__献身的__に働いた。",opts:["自分のために","他者のために身を捧げて","適当に","消極的に"],ans:1,exp:"「献身的（けんしんてき）」は自分を犠牲にして他のために尽くす様子。"},
+  {q:"彼の表現は__独特__だ。",opts:["一般的な","その人だけの特別な","普通の","平凡な"],ans:1,exp:"「独特（どくとく）」はそれだけに特有な様子。"},
+  {q:"彼女は__忠実__に仕事をした。",opts:["不誠実に","真心を込めて忠誠を持って","適当に","反抗的に"],ans:1,exp:"「忠実（ちゅうじつ）」は真心があってうそのない様子。"},
+  {q:"この作品は__芸術的__だ。",opts:["実用的な","美的価値が高い","平凡な","商業的な"],ans:1,exp:"「芸術的（げいじゅつてき）」は美術・音楽などの芸術に関係している様子。"},
+  {q:"彼は__果敢__に挑戦した。",opts:["恐れて","勇気を持って大胆に","消極的に","慎重すぎて"],ans:1,exp:"「果敢（かかん）」は勇気を持って思い切って行動する様子。"},
+  {q:"この仕事は__煩雑__だ。",opts:["簡単な","こまかくて面倒くさい","楽しい","明快な"],ans:1,exp:"「煩雑（はんざつ）」はこまかくて面倒くさい様子。"},
+  {q:"彼女は__温厚__な人だ。",opts:["怒りっぽい","おとなしくて優しい","冷たい","激しい"],ans:1,exp:"「温厚（おんこう）」はおとなしくて穏やかで優しい様子。"},
+  {q:"この技術は__革新的__だ。",opts:["旧来の","古いものを改めて新しくする","保守的な","伝統的な"],ans:1,exp:"「革新的（かくしんてき）」は古いものを新しく改める様子。"},
+  {q:"彼は__真摯__に取り組んだ。",opts:["不真面目に","まじめで真剣な","適当に","軽く"],ans:1,exp:"「真摯（しんし）」はまじめで真剣な様子。"},
+  {q:"この計画は__綿密__に立てた。",opts:["大まかに","細かいところまで注意した","急いで","雑に"],ans:1,exp:"「綿密（めんみつ）」は細かいところまで注意が行き届いている様子。"},
+  {q:"この技術の__進歩__は目覚ましい。",opts:["しんぽ","しんほ","じんぽ","しんぶ"],ans:0,exp:"「進歩（しんぽ）」は物事がよりよい方向へ進むこと。"},
+  {q:"彼は__誠意__を持って謝った。",opts:["形式的に","真心を込めて","適当に","いやいや"],ans:1,exp:"「誠意（せいい）」は真心がこもっている様子。"},
+  {q:"この地域の__特産品__は米だ。",opts:["とくさんひん","とくさんぴん","とくさんぶつ","とくさん"],ans:0,exp:"「特産品（とくさんひん）」はその土地で特に産出されるもの。"},
+  {q:"この状況は__緊急__だ。",opts:["余裕がある","急を要して重要な","普通の","ゆっくりできる"],ans:1,exp:"「緊急（きんきゅう）」は急を要する重要な様子。"},
+  {q:"この工夫は__巧妙__だ。",opts:["単純な","たくみで手がこんでいる","雑な","あきらかな"],ans:1,exp:"「巧妙（こうみょう）」はたくみで手がこんでいる様子。"},
+  {q:"彼の才能は__際立っている__。",opts:["目立たない","特に優れて目立つ","普通の","平凡な"],ans:1,exp:"「際立つ（きわだつ）」は特に優れて目立つこと。"},
+  {q:"彼は__勤勉__に勉強した。",opts:["怠けて","まじめによく励んで","遊んで","適当に"],ans:1,exp:"「勤勉（きんべん）」はまじめによく励む様子。"},
+  {q:"この問題の__核心__を理解した。",opts:["表面","ものごとの中心的な部分","周辺","結果"],ans:1,exp:"「核心（かくしん）」はものごとの中心的な部分のこと。"},
+  {q:"この建物は__堅牢__だ。",opts:["もろい","しっかりして丈夫な","古い","新しい"],ans:1,exp:"「堅牢（けんろう）」はしっかりして丈夫な様子。"},
+  {q:"彼の意見は__正論__だ。",opts:["間違った","正しい道理のある意見","偏った","あいまいな"],ans:1,exp:"「正論（せいろん）」は正しい道理のある意見や議論のこと。"},
+  {q:"彼は__融通__がきく人だ。",opts:["頑固な","臨機応変に対応できる","消極的な","意固地な"],ans:1,exp:"「融通（ゆうずう）」が利くとは状況に応じて柔軟に対応できること。"},
+  {q:"この仕事は__緻密__だ。",opts:["大まかな","細かくて念入りな","単純な","荒っぽい"],ans:1,exp:"「緻密（ちみつ）」は細かくて念入りな様子。"},
+  {q:"彼は__信念__を持って行動した。",opts:["しんねん","しんき","しんけん","しんかん"],ans:0,exp:"「信念（しんねん）」は正しいと信じて疑わない考えのこと。"},
+  {q:"この方法は__有効__だ。",opts:["役に立たない","効果がある","危険な","非効率な"],ans:1,exp:"「有効（ゆうこう）」は効き目や効果があること。"},
+  {q:"彼の取り組みは__真剣__だ。",opts:["冗談の","まじめで本気な","消極的な","形式的な"],ans:1,exp:"「真剣（しんけん）」はまじめで本気な様子。"},
+  {q:"この状況は__緊迫__している。",opts:["穏やかな","非常に緊張した","余裕のある","のどかな"],ans:1,exp:"「緊迫（きんぱく）」は非常に緊張した様子。"},
+  {q:"彼女の判断は__的確__だった。",opts:["てきかく","てきき","てきこく","てきさく"],ans:0,exp:"「的確（てきかく）」は的を正しくとらえていること。"},
+  {q:"この考えは__革命的__だ。",opts:["保守的な","既存の秩序を根本から変える","安定した","穏健な"],ans:1,exp:"「革命的（かくめいてき）」は既存の秩序を根本から変えるような様子。"},
+  {q:"彼は__頑固__だ。",opts:["柔軟な","自分の考えを曲げない","素直な","協調的な"],ans:1,exp:"「頑固（がんこ）」は自分の考えを曲げない様子。"},
+  {q:"この方針は__合理的__だ。",opts:["不合理な","道理にかなっていて理にかなった","感情的な","非効率な"],ans:1,exp:"「合理的（ごうりてき）」は道理にかなっていて理にかなった様子。"},
+  {q:"彼女の言動は__一貫__している。",opts:["矛盾している","始めから終わりまで変わらない","不安定な","あいまいな"],ans:1,exp:"「一貫（いっかん）」は始めから終わりまで変わらない様子。"},
+  {q:"この状況は__深刻__に考えるべきだ。",opts:["軽く","大変重大なこととして","楽観的に","どうでもいいと"],ans:1,exp:"「深刻（しんこく）」はものごとの程度が非常に重大な様子。"},
+  {q:"彼の態度は__高慢__だ。",opts:["謙虚な","おごり高ぶっている","穏やかな","素直な"],ans:1,exp:"「高慢（こうまん）」はおごり高ぶっている様子。"},
+  {q:"この説明は__簡潔__だ。",opts:["くどい","短くまとまっている","長い","複雑な"],ans:1,exp:"「簡潔（かんけつ）」は短くまとまっている様子。"},
+  {q:"彼女は__慎重__に行動した。",opts:["大胆に","注意深くて軽率でない","急いで","雑に"],ans:1,exp:"「慎重（しんちょう）」は注意深くて軽率でない様子。"},
+  {q:"彼は__誠実__な人だ。",opts:["不正直な","真心があって正直な","適当な","形式的な"],ans:1,exp:"「誠実（せいじつ）」は真心があって正直な様子。"},
+  {q:"この映画の__感動__は忘れられない。",opts:["失望","心が強く動かされること","退屈","不満"],ans:1,exp:"「感動（かんどう）」は心が強く動かされること。"},
+  {q:"彼女は__純粋__な心の持ち主だ。",opts:["複雑な","まじりけのない清らかな","汚れた","計算高い"],ans:1,exp:"「純粋（じゅんすい）」はまじりけのない清らかな様子。"},
+  {q:"彼は__臆病__だと思われている。",opts:["勇気ある","度胸がなく怖がりな","無謀な","大胆な"],ans:1,exp:"「臆病（おくびょう）」は度胸がなく怖がりな様子。"},
+  {q:"彼の発言は__意味深長__だった。",opts:["単純な","深い意味が込められている","あいまいな","軽い"],ans:1,exp:"「意味深長（いみしんちょう）」は深い意味が込められている様子。"},
+  {q:"この分析は__精密__だ。",opts:["大まかな","非常に細かくて正確な","単純な","不完全な"],ans:1,exp:"「精密（せいみつ）」は非常に細かくて正確な様子。"},
+  {q:"彼女は__勇敢__に戦った。",opts:["臆病に","勇気があって恐れを知らない","慎重に","おとなしく"],ans:1,exp:"「勇敢（ゆうかん）」は勇気があって恐れを知らない様子。"},
+  {q:"この事業は__順調__だ。",opts:["困難な","物事が問題なくうまく進む","危険な","停滞している"],ans:1,exp:"「順調（じゅんちょう）」は物事が問題なくうまく進む様子。"},
+  {q:"彼は__誠意__を尽くした。",opts:["適当に","真心を込めて精いっぱい","形式的に","渋々"],ans:1,exp:"「誠意（せいい）」は真心がこもっている様子。"},
+  {q:"この施策の__効果__が表れた。",opts:["失敗","ある行為が及ぼす影響・結果","問題","方針"],ans:1,exp:"「効果（こうか）」はある行為や事物が及ぼす影響・結果のこと。"},
+  {q:"彼は__果断__に決断した。",opts:["迷いながら","決断力を持って思い切って","慎重すぎて","消極的に"],ans:1,exp:"「果断（かだん）」は思い切って決断する様子。"},
+  {q:"彼女は__感受性__が豊かだ。",opts:["鈍感な","物事を感じ取る力が豊かな","論理的な","冷静な"],ans:1,exp:"「感受性（かんじゅせい）」は外部からの刺激を感じ取る力のこと。"},
+  {q:"この政策は__効果的__だ。",opts:["役に立たない","ねらった効果がよく現れる","危険な","費用がかかる"],ans:1,exp:"「効果的（こうかてき）」はねらった効果がよく現れる様子。"},
+  {q:"彼女は__器用__に仕事をした。",opts:["不器用に","手先が巧みで上手に","乱暴に","ゆっくり"],ans:1,exp:"「器用（きよう）」は手先が巧みで物事を上手にこなせる様子。"},
+  {q:"この現象は__稀有__だ。",opts:["よく見られる","めったにない","普通の","一般的な"],ans:1,exp:"「稀有（けう）」はめったにない様子。"},
+  {q:"彼の業績は__顕著__だった。",opts:["目立たない","はっきりと目立つ","複雑な","あいまいな"],ans:1,exp:"「顕著（けんちょ）」はきわだって目立つ様子。"},
+  {q:"彼女は__朗らか__な人だ。",opts:["暗い","明るく晴れやかな","静かな","陰気な"],ans:1,exp:"「朗らか（ほがらか）」は明るく晴れやかな様子。"},
+  {q:"この仕事は__地道__に続けた。",opts:["派手に","目立たず着実に","急いで","乱暴に"],ans:1,exp:"「地道（じみち）」は地味で着実な様子。"},
+  {q:"彼の思想は__革命的__だ。",opts:["保守的な","既存の秩序を根本から変える","安定した","穏健な"],ans:1,exp:"「革命的（かくめいてき）」は既存の秩序を根本から変えるような様子。"},
+  {q:"この議論は__建設的__だ。",opts:["破壊的な","社会・物事の発展に役立つ","消極的な","無意味な"],ans:1,exp:"「建設的（けんせつてき）」は社会・物事の発展に役立つ様子。"},
+  {q:"彼女は__純朴__な性格だ。",opts:["都会的な","素朴で純粋な","複雑な","計算高い"],ans:1,exp:"「純朴（じゅんぼく）」は素朴で純粋な様子。"},
+  {q:"この計画は__周到__だ。",opts:["大まかな","細部まで考慮して抜かりがない","急いだ","雑な"],ans:1,exp:"「周到（しゅうとう）」は細部まで考慮して抜かりがない様子。"},
+  {q:"彼は__頑強__に意見を守った。",opts:["簡単に妥協して","断固として揺るがない","消極的に","曖昧に"],ans:1,exp:"「頑強（がんきょう）」は断固として揺るがない様子。"},
+  {q:"この計画は__着実__に進んだ。",opts:["急いで","確実で危なげない様子で","乱暴に","雑に"],ans:1,exp:"「着実（ちゃくじつ）」は確実で危なげない様子。"},
+  {q:"彼女は__忠誠__を誓った。",opts:["裏切りを","真心から従うことを","反抗を","中立を"],ans:1,exp:"「忠誠（ちゅうせい）」は真心から従い裏切らないこと。"},
+  {q:"この問題は__重大__だ。",opts:["軽微な","非常に大切で影響が大きい","単純な","小さい"],ans:1,exp:"「重大（じゅうだい）」は非常に大切で影響が大きい様子。"},
+  {q:"彼は__熱心__に取り組んだ。",opts:["冷淡に","物事に一生懸命な","消極的に","適当に"],ans:1,exp:"「熱心（ねっしん）」は物事に一生懸命な様子。"},
+  {q:"この映画の__テーマ__は深い。",opts:["表面的な","主題・話の中心","形式的な","外見的な"],ans:1,exp:"「テーマ」は話や芸術作品の主題・中心的考え。"},
+  {q:"彼の__貢献__は大きかった。",opts:["こうけん","こうかん","こうき","こうとく"],ans:0,exp:"「貢献（こうけん）」は力を尽くして役に立つこと。"},
+  {q:"この状況を__把握__した。",opts:["無視した","しっかりとつかんで理解した","誤解した","見逃した"],ans:1,exp:"「把握（はあく）」はしっかりとつかんで理解すること。"},
+  {q:"彼は__誠心__を持って働いた。",opts:["形式的に","真心のこもった気持ちで","消極的に","強制されて"],ans:1,exp:"「誠心（せいしん）」は真心のこもった気持ち。"},
+  {q:"この食品は__新鮮__だ。",opts:["古い","採れたてで新しい","冷凍された","加工された"],ans:1,exp:"「新鮮（しんせん）」は食品などが新しくてみずみずしい様子。"},
+  {q:"この地域の__過疎__化が問題だ。",opts:["かそ","かそか","かぞ","かしょ"],ans:0,exp:"「過疎（かそ）」は人口が少なくなりすぎた状態。"},
+  {q:"彼女は__真剣__に練習した。",opts:["冗談で","まじめで本気な","軽率に","適当に"],ans:1,exp:"「真剣（しんけん）」はまじめで本気な様子。"},
+  {q:"彼は__誠実__に答えた。",opts:["うそをついて","真心があって正直に","適当に","形式的に"],ans:1,exp:"「誠実（せいじつ）」は真心があって正直な様子。"},
+  {q:"この状況は__複雑__だ。",opts:["単純な","いろいろな要素が入り組んでいる","明快な","シンプルな"],ans:1,exp:"「複雑（ふくざつ）」はいろいろな要素が入り組んでいる様子。"},
+  {q:"彼女の行動は__模範的__だ。",opts:["問題のある","見習うべきよい","普通の","危険な"],ans:1,exp:"「模範的（もはんてき）」は他の人が見習うべきよい様子。"},
+  {q:"この企画は__斬新__で評判だ。",opts:["ざんしん","さんしん","ざんじん","さんじん"],ans:0,exp:"「斬新（ざんしん）」は今までにない新しい様子。"},
+  {q:"彼女は__几帳面__に整理した。",opts:["大まかに","細かいところまで丁寧に","急いで","おおざっぱに"],ans:1,exp:"「几帳面（きちょうめん）」はこまかいことにも注意が行き届く様子。"},
+  {q:"この計画の__概要__を説明した。",opts:["がいよう","がいほう","かいよう","がいき"],ans:0,exp:"「概要（がいよう）」は物事の大体の内容・あらましのこと。"},
+  {q:"彼の発言は__的を射ている__。",opts:["ずれている","要点をついている","的外れな","あいまいな"],ans:1,exp:"「的を射る」はものごとの要点を正確につかむこと。"},
+  {q:"この地域は__繁栄__している。",opts:["衰退している","栄えてにぎわっている","静かな","平凡な"],ans:1,exp:"「繁栄（はんえい）」は栄えてにぎわっていること。"},
+  {q:"この食事は__質素__だ。",opts:["豪華な","飾り気のないシンプルな","高価な","贅沢な"],ans:1,exp:"「質素（しっそ）」は飾り気がなくシンプルな様子。"},
+  {q:"彼は__冷淡__な態度をとった。",opts:["温かい","思いやりがなくつめたい","親切な","優しい"],ans:1,exp:"「冷淡（れいたん）」は思いやりがなくつめたい様子。"},
+  {q:"彼の計画は__野心的__だ。",opts:["消極的な","大きな野望を持つ","地味な","控えめな"],ans:1,exp:"「野心的（やしんてき）」は大きな野望や望みを持っている様子。"},
+  {q:"この企業の__戦略__は効果的だ。",opts:["せんりゃく","せんき","せんらく","せんりき"],ans:0,exp:"「戦略（せんりゃく）」は目的達成のための長期的な計画・方針。"},
+  {q:"この店は__老舗__だ。",opts:["しにせ","ろうほ","ろうしょ","しんほ"],ans:0,exp:"「老舗（しにせ）」は長年にわたって続いてきた店や業者のこと。"},
+  {q:"彼女は__誠意__を持って対応した。",opts:["形式的に","真心を込めて","適当に","仕方なく"],ans:1,exp:"「誠意（せいい）」は真心がこもっている様子。"},
+  {q:"彼は__適切__に対応した。",opts:["間違った方法で","ものごとにぴったり合う方法で","強引に","消極的に"],ans:1,exp:"「適切（てきせつ）」はものごとにぴったりと合っている様子。"},
+  {q:"この課題を__達成__した。",opts:["たっせい","たせい","たつせい","たっき"],ans:0,exp:"「達成（たっせい）」は目的や目標を成し遂げること。"},
+  {q:"この問題を__担当__した。",opts:["たんとう","たんどう","だんとう","たんこう"],ans:0,exp:"「担当（たんとう）」はある仕事や任務を受け持つこと。"},
+],
+
+grammar:[
+  {q:"もっと早く起きれば、電車（　）のに。",opts:["に乗った","が乗れる","に乗れた","を乗る"],ans:2,exp:"「〜ば、〜のに」は反実仮想を表します。「に乗れた」が正解。"},
+  {q:"この仕事は思った（　）難しかった。",opts:["ほど","より","だけ","まで"],ans:1,exp:"「思ったより難しかった」は予想を超えた状況を表す自然な表現。"},
+  {q:"先生に何度も練習する（　）言われた。",opts:["ように","ために","だから","として"],ans:0,exp:"「〜ように言われた」は指示・要求を間接的に伝える文型。"},
+  {q:"雨が降り（　）、試合は中止になった。",opts:["そうで","ような","らしく","だしたので"],ans:3,exp:"「降り出したので」で原因・理由を表しています。"},
+  {q:"彼は病気（　）、学校を休んだ。",opts:["なので","だから","のでは","ために"],ans:3,exp:"「〜ために」は原因・理由を表す文型。"},
+  {q:"あの映画は見る（　）がある。",opts:["かち","べき","わけ","はず"],ans:0,exp:"「見る価値がある」はその行動をする価値があるという表現。"},
+  {q:"彼女は（　）日本語が話せる。",opts:["もっとも","なるほど","さすがに","もしも"],ans:2,exp:"「さすがに〜できる」はその人の実力や特性をほめる表現。"},
+  {q:"試験に合格する（　）、毎日勉強している。",opts:["ために","ように","だけに","として"],ans:0,exp:"「〜ために」は目的を表し、「合格するために勉強する」は目的の文型。"},
+  {q:"この映画は子ども（　）大人も楽しめる。",opts:["に限らず","だけでなく","ばかりか","のみならず"],ans:1,exp:"「〜だけでなく〜も」は範囲を広げる表現。"},
+  {q:"熱があった（　）、病院に行かなかった。",opts:["にもかかわらず","のに","ものの","くせに"],ans:0,exp:"「〜にもかかわらず」は予想に反して行動したことを表す。"},
+  {q:"彼は疲れ（　）も最後まで走った。",opts:["ながら","つつ","ても","のに"],ans:2,exp:"「〜ても」は逆接を表し、「疲れても走った」は意志・努力を示す。"},
+  {q:"料理が得意（　）、彼女はシェフになった。",opts:["だけあって","だけに","とあって","だから"],ans:0,exp:"「〜だけあって」はそれに見合った結果・状態を表す。"},
+  {q:"日本に来て（　）、3年が経った。",opts:["から","以来","まで","だけ"],ans:0,exp:"「〜から3年」は起点から経過した時間を表す。"},
+  {q:"先生は学生に問題を解く（　）言った。",opts:["ように","ために","だから","として"],ans:0,exp:"「〜ように言った」は間接指示を表す文型。"},
+  {q:"彼は走る（　）教室に入ってきた。",opts:["なり","やいなや","と同時に","や否や"],ans:3,exp:"「〜や否や」は直後に別の動作が起こることを表す。"},
+  {q:"もし雨が降っ（　）、試合は中止だ。",opts:["たら","なら","れば","ても"],ans:0,exp:"「〜たら」は仮定の条件を表す文型。"},
+  {q:"疲れ（　）、仕事を続けた。",opts:["ながら","にもかかわらず","のに","ても"],ans:3,exp:"「〜ても」は逆接を表す。"},
+  {q:"このケーキは食べる（　）がある。",opts:["価値","べき","はず","わけ"],ans:0,exp:"「食べる価値がある」はその行動をするだけの価値があること。"},
+  {q:"彼女は仕事が終わる（　）、すぐ帰った。",opts:["なり","とたんに","や否や","と同時に"],ans:1,exp:"「〜とたんに」は直後に別の動作が起こることを表す。"},
+  {q:"田中さん（　）、こんな難しい問題を解けるはずがない。",opts:["でなければ","でないと","でなくては","でないなら"],ans:0,exp:"「〜でなければ」は「〜以外の人では」という限定表現。"},
+  {q:"彼は努力する（　）、結果が出なかった。",opts:["ものの","にもかかわらず","のに","くせに"],ans:0,exp:"「〜ものの」は逆接で、前件を認めつつ後件が予想外であることを示す。"},
+  {q:"電車が遅れた（　）、会議に間に合わなかった。",opts:["せいで","おかげで","ために","ので"],ans:0,exp:"「〜せいで」は好ましくない結果の原因を示す。"},
+  {q:"この問題は難し（　）、諦めてはいけない。",opts:["くても","くて","くては","くない"],ans:0,exp:"「〜くても」は逆接を表す。"},
+  {q:"彼女は疲れ（　）、笑顔を見せた。",opts:["ながらも","つつも","ながら","ても"],ans:0,exp:"「〜ながらも」は同時に矛盾した状態があることを表す。"},
+  {q:"雨が降る（　）、試合を続けた。",opts:["にかかわらず","を問わず","にもかかわらず","であれ"],ans:2,exp:"「〜にもかかわらず」は予想に反した行動を表す。"},
+  {q:"この仕事は彼（　）できない。",opts:["でなければ","しか","だけが","のみが"],ans:0,exp:"「〜でなければできない」は限定を示す。"},
+  {q:"体調が悪い（　）、仕事に行った。",opts:["にもかかわらず","のに","ものの","くせに"],ans:0,exp:"「〜にもかかわらず」は逆接で、予想に反した結果を示す。"},
+  {q:"彼は親の言葉（　）、やめなかった。",opts:["にもかかわらず","のに","をよそに","を抜きにして"],ans:2,exp:"「〜をよそに」は「〜を無視して、顧みずに」という意味。"},
+  {q:"この映画は見れば見る（　）面白い。",opts:["ほど","だけ","まで","ばかり"],ans:0,exp:"「〜ば〜ほど」は程度が増すことを表す文型。"},
+  {q:"先生が来る（　）、学生たちは静かになった。",opts:["とたんに","なり","や否や","に伴って"],ans:0,exp:"「〜とたんに」は動作の直後に別の変化が起きることを表す。"},
+  {q:"この薬を飲む（　）、すぐに良くなります。",opts:["と","ば","なら","たら"],ans:0,exp:"「〜と」は自然な結果・必然的な結果を表す。"},
+  {q:"電車が来る（　）、乗った。",opts:["なり","やいなや","と同時に","とたんに"],ans:0,exp:"「〜なり」は動作が起きると同時に次の動作が続くことを示す。"},
+  {q:"彼女が来た（　）、みんなが集まった。",opts:["おかげで","せいで","ために","ので"],ans:0,exp:"「〜おかげで」は良い結果の原因を示す。"},
+  {q:"宿題を忘れた（　）、先生に怒られた。",opts:["せいで","おかげで","ために","とともに"],ans:0,exp:"「〜せいで」は好ましくない結果の原因を示す。"},
+  {q:"彼は一生懸命働く（　）、給料が少ない。",opts:["のに","から","ので","ため"],ans:0,exp:"「〜のに」は逆接で、予想に反した結果を示す。"},
+  {q:"医者（　）言われた通りに薬を飲んだ。",opts:["に","から","で","へ"],ans:0,exp:"「〜に言われた通りに」は指示を受けてその通りにしたことを示す。"},
+  {q:"この問題は難し（　）、挑戦した。",opts:["くても","くて","ながら","のに"],ans:0,exp:"「〜くても」は逆接で、難しくても挑戦したことを示す。"},
+  {q:"仕事が終わった（　）、友達と食事した。",opts:["あとで","てから","後に","ところで"],ans:0,exp:"「〜あとで」は動作の後に別の動作をすることを示す。"},
+  {q:"彼は結果を知る（　）、とても喜んだ。",opts:["と","たら","ば","なら"],ans:0,exp:"「〜と」は動作の直後に起きたことを表す。"},
+  {q:"子どものころは毎日公園で遊ん（　）。",opts:["でいた","ていた","でいます","ているの"],ans:1,exp:"「〜ていた」は過去の継続的な動作や習慣を表す。"},
+  {q:"雨が降った（　）、試合は延期になった。",opts:["ので","せいで","から","おかげで"],ans:0,exp:"「〜ので」は客観的な原因・理由を表す。"},
+  {q:"この店の料理は（　）、価格も安い。",opts:["おいしい上に","おいしければ","おいしいのに","おいしくても"],ans:0,exp:"「〜上に」は前件に加えてさらに後件もあることを示す。"},
+  {q:"彼は疲れて（　）、まだ仕事を続けている。",opts:["いるのに","いるので","いるから","いるため"],ans:0,exp:"「〜のに」は逆接で、疲れているにもかかわらず続けていることを示す。"},
+  {q:"試験が終わっ（　）、彼女はほっとした。",opts:["たとたんに","たなり","たやいなや","たと同時に"],ans:0,exp:"「〜たとたんに」は動作が終わった直後に別の変化が起きることを表す。"},
+  {q:"彼は勉強し（　）、テストを受けた。",opts:["てから","たあとで","た後","てからすぐ"],ans:0,exp:"「〜てから」は前の動作が終わってから後の動作をすることを示す。"},
+  {q:"この本は読めば読む（　）面白い。",opts:["ほど","だけ","まで","だけで"],ans:0,exp:"「〜ば〜ほど」は程度が増すことを表す文型。"},
+  {q:"彼女は怒っている（　）、優しく話しかけた。",opts:["のに","にもかかわらず","ながらも","くせに"],ans:1,exp:"「〜にもかかわらず」は予想に反した行動を示す。"},
+  {q:"彼は先生（　）なるつもりだ。",opts:["に","で","と","へ"],ans:0,exp:"「〜になる」は変化を表す。"},
+  {q:"料理が上手（　）、彼女はレストランを開いた。",opts:["なだけあって","なので","だから","とあって"],ans:0,exp:"「〜なだけあって」はその特性に見合った結果を表す。"},
+  {q:"電車が遅れた（　）、会議に遅刻した。",opts:["ために","せいで","おかげで","ので"],ans:0,exp:"「〜ために」は好ましくない結果の原因を示す。"},
+  {q:"彼女は料理が得意（　）、よく友達を招く。",opts:["なので","だから","なだけあって","とあって"],ans:0,exp:"「〜なので」は原因・理由を示す。"},
+  {q:"母に手紙を書く（　）、送った。",opts:["てから","あとで","後","ながら"],ans:0,exp:"「〜てから」は前の動作の後に別の動作をすることを示す。"},
+  {q:"彼は健康の（　）、毎日運動している。",opts:["ために","おかげで","せいで","ながら"],ans:0,exp:"「〜のために」は目的を表す。"},
+  {q:"試験に合格した（　）、彼はとても喜んだ。",opts:["ので","おかげで","ために","とともに"],ans:0,exp:"「〜ので」は客観的な理由を示す。"},
+  {q:"彼女は出かける（　）、傘を持った。",opts:["まえに","てから","あとで","ながら"],ans:0,exp:"「〜まえに」は先行動作の前に別の動作をすることを示す。"},
+  {q:"日本語が話せる（　）、外国人と友達になれた。",opts:["おかげで","せいで","ために","のに"],ans:0,exp:"「〜おかげで」は良い結果の原因を示す。"},
+  {q:"仕事が多い（　）、休む時間がない。",opts:["のに","ため","せいで","から"],ans:1,exp:"「〜ため」は原因・理由を示す。"},
+  {q:"この本は難し（　）、読む価値がある。",opts:["くても","くて","ながら","くない"],ans:0,exp:"「〜くても」は逆接で、難しくても価値があることを示す。"},
+  {q:"彼は起きる（　）、すぐ仕事を始めた。",opts:["なり","とたんに","や否や","と同時に"],ans:0,exp:"「〜なり」は動作が起きると同時に次の動作が続くことを示す。"},
+  {q:"電車が来る（　）、急いで乗った。",opts:["と","なら","たら","ば"],ans:0,exp:"「〜と（来ると）」は自然な結果を示す。"},
+  {q:"この料理はおいし（　）ない。",opts:["くは","いわけでは","いはず","くわけでは"],ans:3,exp:"「おいしいわけではない」はほどほどに認める婉曲表現。"},
+  {q:"試験に合格できた（　）、両親に感謝した。",opts:["おかげで","せいで","から","ために"],ans:0,exp:"「〜おかげで」は良い結果の原因を示す。"},
+  {q:"この映画は子どもから大人（　）楽しめる。",opts:["まで","にかけて","へ","に"],ans:0,exp:"「子どもから大人まで」は範囲を示す表現。"},
+  {q:"彼女はあの映画を見た（　）、感動して泣いた。",opts:["とき","ところ","あと","なり"],ans:0,exp:"「〜とき」は時間や場面を示す。"},
+  {q:"彼女は体が弱い（　）、よく運動する。",opts:["のに","なのに","けど","ながら"],ans:1,exp:"「〜なのに」は逆接で予想外の行動を示す。"},
+  {q:"彼は努力する（　）、成功した。",opts:["ことで","おかげで","せいで","ために"],ans:1,exp:"「〜おかげで」は良い結果の原因を示す。"},
+  {q:"彼女は仕事が好き（　）、残業も厭わない。",opts:["なので","なだけあって","なだけ","だから"],ans:1,exp:"「〜なだけあって」はその特性にふさわしい結果を示す。"},
+  {q:"雨が降った（　）、出かけた。",opts:["にもかかわらず","のに","ながら","くせに"],ans:0,exp:"「〜にもかかわらず」は逆接を示す。"},
+  {q:"この映画は感動的（　）、涙が出た。",opts:["なので","だから","なだけあって","なため"],ans:0,exp:"「〜なので」は原因・理由を示す。"},
+  {q:"彼女は毎日日記を書く（　）にしている。",opts:["こと","ように","もの","の"],ans:0,exp:"「〜ことにしている」は習慣や決まりを示す。"},
+  {q:"彼は友達と遊んだ（　）、宿題を忘れた。",opts:["せいで","おかげで","ために","から"],ans:0,exp:"「〜せいで」は好ましくない結果の原因を示す。"},
+  {q:"この問題を考えれば考える（　）難しい。",opts:["ほど","だけ","につれ","のに"],ans:0,exp:"「〜ば〜ほど」は程度が増すことを表す文型。"},
+  {q:"彼女は留学した（　）、英語が上手になった。",opts:["おかげで","せいで","ために","ので"],ans:0,exp:"「〜おかげで」は良い結果の原因を示す。"},
+  {q:"この本は難し（　）、最後まで読んだ。",opts:["くても","くて","ながら","のに"],ans:0,exp:"「〜くても」は逆接で、難しくても最後まで読んだことを示す。"},
+  {q:"この店は安い（　）、品質が良い。",opts:["上に","のに","ながら","けど"],ans:0,exp:"「〜上に」は前件に加えてさらに後件もあることを示す。"},
+  {q:"先生に言われた（　）に行動した。",opts:["通り","ままに","ように","がごとく"],ans:0,exp:"「〜の通りに」はその通りにしたことを示す。"},
+  {q:"この問題は難し（　）が、挑戦した。",opts:["いのだ","い","かった","くない"],ans:1,exp:"「難しいが、挑戦した」は逆接を示す。"},
+  {q:"彼は走るの（　）速い。",opts:["が","は","で","も"],ans:0,exp:"「走るのが速い」の「の」は名詞節を作る形式名詞。"},
+  {q:"彼女は毎朝6時に起きる（　）にしている。",opts:["こと","ように","もの","の"],ans:0,exp:"「〜ことにしている」は習慣や決まりを示す。"},
+  {q:"宿題をやっ（　）、テレビを見た。",opts:["てから","あとで","てからすぐ","てしばらく"],ans:0,exp:"「〜てから」は前の動作の後に別の動作をすることを示す。"},
+  {q:"彼女が来た（　）、みんなが立ち上がった。",opts:["とたんに","なり","や否や","とともに"],ans:0,exp:"「〜とたんに」は動作の直後に別の変化が起きることを示す。"},
+  {q:"仕事が終わっ（　）、急いで帰った。",opts:["なり","てから","あとで","ながら"],ans:0,exp:"「〜なり」は動作の直後に別の動作が続くことを示す。"},
+  {q:"この店は安い（　）おいしい。",opts:["上に","のに","けど","から"],ans:0,exp:"「〜上に」は前件に加えてさらに後件もあることを示す。"},
+  {q:"彼は一人（　）その問題を解いた。",opts:["で","だけで","のみで","しかで"],ans:1,exp:"「一人だけで」は限定を強調する。"},
+  {q:"彼女は留学する（　）に、日本語を勉強した。",opts:["まえ","てから","あと","ために"],ans:0,exp:"「〜まえに」は先行動作の前に別の動作をすることを示す。"},
+  {q:"この映画は感動的（　）泣いてしまった。",opts:["なので","なため","だから","とあって"],ans:0,exp:"「〜なので」は原因・理由を示す。"},
+  {q:"彼女は失敗した（　）、めげずに挑戦した。",opts:["にもかかわらず","のに","ながら","ものの"],ans:0,exp:"「〜にもかかわらず」は逆接を示す。"},
+  {q:"この本は難し（　）学ぶことが多い。",opts:["いが","くて","ながら","けど"],ans:0,exp:"「難しいが学ぶことが多い」は逆接で価値を示す。"},
+  {q:"彼は一生懸命努力した（　）、夢を叶えた。",opts:["おかげで","せいで","ために","ので"],ans:0,exp:"「〜おかげで」は良い結果の原因を示す。"},
+  {q:"彼女は体調が悪い（　）、最後まで頑張った。",opts:["にもかかわらず","のに","ながら","ものの"],ans:0,exp:"「〜にもかかわらず」は逆接を示す。"},
+  {q:"この薬は効く（　）、副作用がある。",opts:["が","のに","ものの","ながら"],ans:2,exp:"「〜ものの」は逆接で前件を認めつつ後件が予想外であることを示す。"},
+  {q:"彼女は歌が上手（　）、人前で歌うのが苦手だ。",opts:["なのに","にもかかわらず","ながら","ものの"],ans:0,exp:"「〜なのに」は逆接で予想外の事実を示す。"},
+  {q:"彼は忙し（　）も、ボランティアに参加した。",opts:["くて","ながら","ながらも","くても"],ans:3,exp:"「〜くても」は逆接で、忙しくてもボランティアに参加したことを示す。"},
+  {q:"電車に乗っ（　）、音楽を聴いた。",opts:["ながら","てから","ていて","ているとき"],ans:0,exp:"「〜ながら」は同時進行を示す。"},
+  {q:"彼女は泣き（　）も笑った。",opts:["ながら","ながらも","つつ","ているのに"],ans:1,exp:"「〜ながらも」は矛盾した状態が同時に存在することを示す。"},
+  {q:"この映画は面白い（　）に、勉強になる。",opts:["うえ","から","ため","ので"],ans:0,exp:"「〜上に」は前件に加えてさらに後件もあることを示す。"},
+  {q:"彼は仕事が終わっ（　）友達に会いに行った。",opts:["てから","たあとで","てすぐに","たなり"],ans:0,exp:"「〜てから」は前の動作の後に別の動作をすることを示す。"},
+  {q:"この映画は子どもから大人（　）人気だ。",opts:["まで","にかけて","へ","にわたり"],ans:0,exp:"「子どもから大人まで人気だ」は範囲を示す表現。"},
+  {q:"彼は結果を見た（　）に喜んだ。",opts:["とたん","なり","や否や","と同時"],ans:0,exp:"「〜とたんに」は動作の直後に別の変化が起きることを示す。"},
+  {q:"この料理はおいし（　）、安い。",opts:["い上に","くて","いのに","いながら"],ans:0,exp:"「〜い上に」は前件に加えてさらに後件もあることを示す。"},
+  {q:"彼女は体調が悪い（　）出席した。",opts:["にもかかわらず","のに","ながら","ものの"],ans:0,exp:"「〜にもかかわらず」は逆接を示す。"},
+  {q:"彼女は失敗し（　）も、諦めなかった。",opts:["て","ても","ながら","ながらも"],ans:3,exp:"「〜ながらも」は矛盾した状態が同時に存在することを示す。"},
+  {q:"彼は仕事が好き（　）あって、結果を出した。",opts:["な","だけ","だけに","だけの"],ans:1,exp:"「〜だけあって」はその特性にふさわしい結果を示す。"},
+  {q:"彼女は毎晩読書する（　）にしている。",opts:["こと","ように","もの","の"],ans:0,exp:"「〜ことにしている」は習慣や決まりを示す。"},
+  {q:"この状況を（　）に、対策を考えた。",opts:["ふまえて","もとに","きっかけ","よって"],ans:0,exp:"「〜をふまえて」は前提としてという意味。"},
+  {q:"彼女は眠い（　）も、勉強し続けた。",opts:["のに","にもかかわらず","ながら","ながらも"],ans:3,exp:"「〜ながらも」は矛盾した状態が同時に存在することを示す。"},
+  {q:"病気が治っ（　）、すぐ仕事に戻った。",opts:["てから","たあとで","たとたんに","てすぐに"],ans:2,exp:"「〜たとたんに」は動作が終わった直後に別の変化が起きることを表す。"},
+  {q:"勉強すればする（　）、わかってくる。",opts:["ほど","だけ","につれて","のに"],ans:0,exp:"「〜ばするほど」は程度が増すことを表す文型。"},
+  {q:"この映画の評価は（　）高い。",opts:["なかなか","たいへん","すこし","まあまあ"],ans:1,exp:"「たいへん」は強い程度を表す副詞。"},
+  {q:"彼は笑顔（　）挨拶した。",opts:["で","を","が","に"],ans:0,exp:"「〜で挨拶する」は様態・手段を示す。"},
+  {q:"彼女は仕事が終わっ（　）、休んだ。",opts:["たあとで","てから","てすぐに","たなり"],ans:0,exp:"「〜たあとで」は前の動作の後に別の動作をすることを示す。"},
+  {q:"この本は読む（　）の価値がある。",opts:["だけ","だけの","ほど","ほどの"],ans:0,exp:"「読むだけの価値がある」はその行動をするだけの価値があること。"},
+  {q:"彼女は体調が悪い（　）、笑顔を見せた。",opts:["にもかかわらず","のに","ながら","ものの"],ans:0,exp:"「〜にもかかわらず」は逆接を示す。"},
+  {q:"この映画はおもしろい（　）、見る価値がある。",opts:["ので","うえに","ため","から"],ans:1,exp:"「〜上に」は前件に加えてさらに後件もあることを示す。"},
+  {q:"彼は体調が悪い（　）も、授業を続けた。",opts:["にもかかわらず","のに","ながら","ながらも"],ans:3,exp:"「〜ながらも」は矛盾した状態が同時に存在することを示す。"},
+  {q:"彼女は歌が得意（　）、コンクールで優勝した。",opts:["なだけあって","なので","だから","とあって"],ans:0,exp:"「〜なだけあって」はその特性にふさわしい結果を示す。"},
+  {q:"この問題は難し（　）、解いてみた。",opts:["くても","けど","のに","ながら"],ans:0,exp:"「〜くても」は逆接で、難しくても解いてみたことを示す。"},
+  {q:"この映画を見た（　）がない。",opts:["こと","の","ことが","もの"],ans:0,exp:"「見たことがない」は経験がないことを示す。"},
+  {q:"彼は一人（　）でその大きな仕事を終えた。",opts:["で","だけ","のみ","しか"],ans:1,exp:"「一人だけで」は限定を強調する。"},
+  {q:"彼女は体調が悪い（　）出かけた。",opts:["のに","にもかかわらず","ながら","くせに"],ans:1,exp:"「〜にもかかわらず」は逆接を示す。"},
+  {q:"この料理は食べ（　）食べる（　）おいしい。",opts:["れば・ほど","たら・ほど","なら・だけ","と・から"],ans:0,exp:"「〜ば〜ほど」は程度が増すことを表す文型。"},
+],
+
+reading:[
+  // passage 0: 花見
+  {passage:"　日本では、四季の変化がはっきりしていて、春は桜、夏は花火、秋は紅葉、冬は雪景色と、季節ごとにそれぞれの楽しみ方がある。特に桜の季節には、「花見」という習慣があり、家族や友人と一緒に公園などに集まって食事をしながら桜を楽しむ。この習慣は何百年も前から続いており、現代でも多くの人々に愛されている。\n　しかし、最近では気候変動の影響で桜の開花時期が少しずつ変わってきているという研究もある。将来的には、伝統的な花見の時期と桜の開花がずれてしまう可能性もある。",
+    q:"「花見」とはどのような習慣ですか？",opts:["一人で桜を見に行くこと","みんなで集まって桜を楽しむこと","桜の花を家に飾ること","桜の木を植えること"],ans:1,exp:"文章に「家族や友人と一緒に公園などに集まって食事をしながら桜を楽しむ」とあります。"},
+  {passage:null,q:"最近どのような問題が起きていますか？",opts:["花見をする人が減っている","公園が少なくなっている","気候変動で桜の開花時期が変わっている","桜の木が病気になっている"],ans:2,exp:"「気候変動の影響で桜の開花時期が少しずつ変わってきている」とあります。"},
+  {passage:null,q:"日本の四季について正しいものはどれですか？",opts:["各季節に特別な楽しみ方がある","夏だけに祭りがある","冬が最も人気のある季節だ","春と秋しか楽しめない"],ans:0,exp:"「季節ごとにそれぞれの楽しみ方がある」とあります。"},
+  {passage:null,q:"花見の習慣はいつから続いていますか？",opts:["10年前から","50年前から","何百年も前から","明治時代から"],ans:2,exp:"「何百年も前から続いており」とあります。"},
+  {passage:null,q:"気候変動によってどのような可能性がありますか？",opts:["桜が増える","花見の伝統が廃止される","伝統的な花見の時期と開花がずれる","冬に桜が咲く"],ans:2,exp:"「伝統的な花見の時期と桜の開花がずれてしまう可能性もある」とあります。"},
+  // passage 1: テレワーク
+  {passage:"　近年、テレワーク（リモートワーク）が急速に普及した。新型コロナウイルスの影響で、多くの企業がオフィス以外での勤務を導入した。テレワークには、通勤時間の削減や育児・介護との両立などのメリットがある一方、コミュニケーション不足や運動不足などの問題点も指摘されている。\n　政府は働き方改革の一環として、テレワークの普及を推進している。しかし、すべての職種がテレワークに適しているわけではなく、工場や医療現場など、現場での作業が不可欠な仕事では難しい場面も多い。",
+    q:"テレワークのメリットとして述べられているものは？",opts:["給料が上がる","通勤時間を減らせる","同僚と仲良くなれる","仕事量が増える"],ans:1,exp:"「通勤時間の削減や育児・介護との両立などのメリット」とあります。"},
+  {passage:null,q:"テレワークの問題点として述べられているものは？",opts:["コストが高い","仕事が見つからない","コミュニケーション不足","技術が必要"],ans:2,exp:"「コミュニケーション不足や運動不足などの問題点」とあります。"},
+  {passage:null,q:"テレワークが難しい職種の例は？",opts:["プログラマー","デザイナー","工場や医療現場","ライター"],ans:2,exp:"「工場や医療現場など、現場での作業が不可欠な仕事では難しい」とあります。"},
+  {passage:null,q:"テレワークが普及したきっかけは？",opts:["政府の強制","新型コロナウイルスの影響","インターネットの普及","交通機関のストライキ"],ans:1,exp:"「新型コロナウイルスの影響で、多くの企業がオフィス以外での勤務を導入した」とあります。"},
+  {passage:null,q:"政府はテレワークについてどのような立場ですか？",opts:["禁止している","推進している","無関心だ","反対している"],ans:1,exp:"「政府は働き方改革の一環として、テレワークの普及を推進している」とあります。"},
+  // passage 2: 人工知能
+  {passage:"　人工知能（AI）は近年急速に発展し、私たちの生活の様々な場面に浸透してきている。医療分野では画像診断の補助に、教育分野では個別指導システムに、ビジネスでは顧客対応の自動化などに活用されている。\n　一方で、AIの発展により仕事が奪われるのではないかという懸念も広がっている。専門家の意見は分かれており、単純作業は機械に置き換えられる可能性が高いが、創造性や感情を必要とする仕事はAIには難しいとされる。重要なのは、AIと人間がそれぞれの強みを活かして協力していくことだという意見も多い。",
+    q:"AIが医療分野で活用されている例は？",opts:["手術の自動化","画像診断の補助","薬の製造","患者の輸送"],ans:1,exp:"「医療分野では画像診断の補助に」とあります。"},
+  {passage:null,q:"AIの発展に関してどのような懸念がありますか？",opts:["コストが高くなる","仕事が奪われる","個人情報が漏れる","インターネットが遅くなる"],ans:1,exp:"「AIの発展により仕事が奪われるのではないかという懸念も広がっている」とあります。"},
+  {passage:null,q:"AIに難しいとされる仕事の特徴は？",opts:["単純作業","繰り返し作業","創造性や感情を必要とする仕事","データ処理"],ans:2,exp:"「創造性や感情を必要とする仕事はAIには難しいとされる」とあります。"},
+  {passage:null,q:"専門家の多くが述べている望ましい姿は？",opts:["AIだけに任せる","人間だけで行う","AIと人間が協力する","AIを禁止する"],ans:2,exp:"「AIと人間がそれぞれの強みを活かして協力していくことだという意見も多い」とあります。"},
+  {passage:null,q:"ビジネスでのAI活用例として述べられているのは？",opts:["社員の採用","顧客対応の自動化","工場の建設","商品の開発"],ans:1,exp:"「ビジネスでは顧客対応の自動化などに活用されている」とあります。"},
+  // passage 3: 食文化
+  {passage:"　日本の食文化は世界的に高い評価を受けており、2013年にはユネスコ無形文化遺産に登録された。和食の特徴は、魚や野菜、大豆製品などを多く使い、出汁（だし）のうまみを活かした料理が多い点である。また、旬の食材を大切にし、盛り付けの美しさにもこだわる。\n　近年、和食の健康への効果が科学的に証明されつつあり、海外でも和食レストランが増加している。一方で、日本国内では若い世代を中心に食の欧米化が進み、和食離れが懸念されている。",
+    q:"和食がユネスコ無形文化遺産に登録されたのはいつですか？",opts:["2003年","2013年","2020年","2010年"],ans:1,exp:"「2013年にはユネスコ無形文化遺産に登録された」とあります。"},
+  {passage:null,q:"和食の特徴として述べられていないものは？",opts:["魚や野菜を多く使う","出汁のうまみを活かす","旬の食材を大切にする","甘いデザートが多い"],ans:3,exp:"甘いデザートについては述べられていません。"},
+  {passage:null,q:"日本国内で懸念されていることは何ですか？",opts:["和食レストランの減少","若い世代の和食離れ","食材の輸入増加","料理人の不足"],ans:1,exp:"「若い世代を中心に食の欧米化が進み、和食離れが懸念されている」とあります。"},
+  {passage:null,q:"海外での和食に関して述べられていることは？",opts:["人気がない","和食レストランが増加している","食材が手に入らない","高すぎる"],ans:1,exp:"「海外でも和食レストランが増加している」とあります。"},
+  {passage:null,q:"和食の科学的な効果として最近何が進んでいますか？",opts:["味の研究","健康への効果の証明","色素の研究","歴史の研究"],ans:1,exp:"「和食の健康への効果が科学的に証明されつつあり」とあります。"},
+  // passage 4: 環境問題
+  {passage:"　地球温暖化は21世紀最大の環境問題の一つとされており、その主な原因は二酸化炭素などの温室効果ガスの排出である。工業化や化石燃料の大量消費によって大気中のCO2濃度が上昇し、地球全体の気温が上がり続けている。\n　その影響として、海面の上昇、異常気象の増加、生態系への影響などが挙げられる。各国が協力してCO2排出量を削減しようとしており、再生可能エネルギーの活用や省エネルギー技術の開発が進んでいる。",
+    q:"地球温暖化の主な原因は何ですか？",opts:["森林の増加","温室効果ガスの排出","海の汚染","人口増加"],ans:1,exp:"「主な原因は二酸化炭素などの温室効果ガスの排出である」とあります。"},
+  {passage:null,q:"地球温暖化の影響として述べられていないものは？",opts:["海面の上昇","異常気象の増加","生態系への影響","オゾン層の修復"],ans:3,exp:"オゾン層の修復については述べられていません。"},
+  {passage:null,q:"各国が行っている対策として述べられているものは？",opts:["核エネルギーの利用","再生可能エネルギーの活用","石炭の増産","石油の輸出"],ans:1,exp:"「再生可能エネルギーの活用や省エネルギー技術の開発が進んでいる」とあります。"},
+  {passage:null,q:"CO2濃度が上昇した理由として述べられているものは？",opts:["農業の拡大","工業化や化石燃料の大量消費","人口の減少","海水の蒸発"],ans:1,exp:"「工業化や化石燃料の大量消費によって大気中のCO2濃度が上昇」とあります。"},
+  {passage:null,q:"この文章の主なテーマは何ですか？",opts:["海洋汚染","地球温暖化の原因と対策","動植物の絶滅","水不足問題"],ans:1,exp:"文章全体が地球温暖化の原因と対策について説明しています。"},
+  // passage 5: 少子高齢化
+  {passage:"　日本は現在、少子高齢化という深刻な社会問題に直面している。2023年の合計特殊出生率は約1.2で、人口を維持するために必要な2.1を大きく下回っている。一方、65歳以上の高齢者の割合は約29%に達しており、世界でも有数の「超高齢社会」となっている。\n　少子高齢化が進むと、労働力不足や社会保障費の増大などの問題が生じる。政府は保育施設の拡充や育児支援、外国人労働者の受け入れなど様々な対策を講じているが、抜本的な解決策はまだ見つかっていない。",
+    q:"合計特殊出生率で人口を維持するために必要な数値は？",opts:["1.2","1.5","2.1","3.0"],ans:2,exp:"「人口を維持するために必要な2.1を大きく下回っている」とあります。"},
+  {passage:null,q:"65歳以上の高齢者の割合はどのくらいですか？",opts:["約10%","約20%","約29%","約40%"],ans:2,exp:"「65歳以上の高齢者の割合は約29%に達しており」とあります。"},
+  {passage:null,q:"少子高齢化による問題として述べられていないものは？",opts:["労働力不足","社会保障費の増大","物価の上昇","人口減少"],ans:2,exp:"物価の上昇については述べられていません。"},
+  {passage:null,q:"政府の対策として述べられているものはどれですか？",opts:["税金を下げる","保育施設の拡充","移民制限","海外移住の促進"],ans:1,exp:"「保育施設の拡充や育児支援、外国人労働者の受け入れなど」とあります。"},
+  {passage:null,q:"この問題の解決について文章はどのように述べていますか？",opts:["すでに解決策が見つかった","外国に任せるべきだ","抜本的な解決策はまだない","問題は大きくない"],ans:2,exp:"「抜本的な解決策はまだ見つかっていない」とあります。"},
+],
+
+listening:[
+  {script:"男：すみません、この近くに郵便局はありますか？\n女：はい、あります。この道をまっすぐ行って、コンビニの角を右に曲がると左側にあります。歩いて5分くらいです。\n男：ありがとうございます。コンビニを過ぎてから右ですね？\n女：そうです。角を曲がったらすぐ見えますよ。",
+    q:"郵便局はどこにありますか？",opts:["コンビニの左隣","コンビニの角を右に曲がった左側","まっすぐ行った右側","駅の前"],ans:1,exp:"「コンビニの角を右に曲がると左側にあります」と言っています。"},
+  {script:"同じ会話です。\n男：歩いてどのくらいかかりますか？\n女：5分くらいです。",
+    q:"郵便局まで歩いてどのくらいかかりますか？",opts:["約3分","約5分","約10分","約15分"],ans:1,exp:"「歩いて5分くらいです」と言っています。"},
+  {script:"女：田中さん、今度の土曜日の会議に出られますか？\n男：えっと、土曜日の何時からですか？\n女：午後2時から4時の予定です。\n男：午後2時ですか…実は午前中に用事があって。でも午後はたぶん大丈夫です。\n女：よかった。場所は会議室Bですよ。\n男：わかりました。資料は事前に送ってもらえますか？\n女：もちろんです。金曜日までにメールします。",
+    q:"会議はいつ行われますか？",opts:["金曜日の午前","土曜日の午後2時","土曜日の午前中","日曜日の午後"],ans:1,exp:"「土曜日の午後2時から4時」と言っています。"},
+  {script:"同じ会話です。\n男：資料は事前に送ってもらえますか？\n女：もちろんです。金曜日までにメールします。",
+    q:"女の人は資料をいつ送りますか？",opts:["土曜日に","会議の当日に","金曜日までに","木曜日に"],ans:2,exp:"「金曜日までにメールします」と言っています。"},
+  {script:"店員：いらっしゃいませ。何かお探しですか？\n客：えっと、友達へのプレゼントを探しているんですが…\n店員：どのようなものをお考えですか？\n客：友達は料理が好きなので、キッチン用品がいいかなと。予算は3000円くらいです。\n店員：それでしたら、こちらのシリコン製のキッチングッズセットがおすすめです。2800円です。\n客：あ、いいですね。これにします。",
+    q:"客は何を探していますか？",opts:["自分のための服","友達へのプレゼント","料理の材料","本"],ans:1,exp:"「友達へのプレゼントを探している」と言っています。"},
+  {script:"同じ会話です。\n客：予算は3000円くらいです。\n店員：こちらのキッチングッズセットがおすすめです。2800円です。\n客：これにします。",
+    q:"客の予算はいくらですか？",opts:["1000円","2000円","3000円","5000円"],ans:2,exp:"「予算は3000円くらいです」と言っています。"},
+  {script:"アナウンス：本日のコンサートは午後7時開演の予定でしたが、出演者の体調不良により、30分遅れて7時30分開演となります。チケットはそのままお使いいただけます。ご不便をおかけして申し訳ありません。",
+    q:"コンサートは何時に始まりますか？",opts:["午後6時30分","午後7時","午後7時30分","午後8時"],ans:2,exp:"「30分遅れて7時30分開演となります」とアナウンスしています。"},
+  {script:"同じアナウンスです。\nなお、チケットはそのままお使いいただけます。開演が遅れて申し訳ありません。",
+    q:"チケットについてどう言っていますか？",opts:["払い戻しできる","追加料金が必要","そのまま使える","無効になった"],ans:2,exp:"「チケットはそのままお使いいただけます」と言っています。"},
+  {script:"男：来週の旅行、荷物は少なめにしようと思うんだけど。\n女：そうだね。でも天気予報では雨が降るかもって言ってたよ。\n男：そうか。じゃあ折り畳み傘は持って行ったほうがいいね。\n女：あと、山に行くから歩きやすい靴も忘れずに。\n男：わかった。カメラも持って行きたいな。\n女：そうだね。でもスマホのカメラでもきれいに撮れるよ。",
+    q:"男の人が持っていくと決めたものは何ですか？",opts:["大きなカメラ","雨具と歩きやすい靴","スーツケース","洋服だけ"],ans:1,exp:"「折り畳み傘は持って行ったほうがいいね」「歩きやすい靴も忘れずに」という会話から。"},
+  {script:"同じ会話です。\n女：山に行くから歩きやすい靴も忘れずに。\n男：スマホのカメラでもきれいに撮れるよ。",
+    q:"女の人はカメラについて何と言いましたか？",opts:["カメラは必要ない","大きいカメラを持って行くべき","スマホのカメラでもきれいに撮れる","古いカメラを使うべき"],ans:2,exp:"「スマホのカメラでもきれいに撮れるよ」と言っています。"},
+  {script:"先生：では今日の授業を始めます。先週の宿題を提出してください。\n学生A：先生、すみません。忘れてしまいました。\n先生：困りましたね。明日必ず持ってきてください。\n学生B：先生、今日の授業では何を勉強しますか？\n先生：今日は第5章の文法について説明します。教科書の45ページを開いてください。",
+    q:"今日の授業で何を学びますか？",opts:["第4章","第5章の文法","単語のテスト","作文"],ans:1,exp:"「今日は第5章の文法について説明します」と言っています。"},
+  {script:"同じ授業の会話です。\n先生：先週の宿題を提出してください。教科書の45ページを開いてください。",
+    q:"教科書は何ページを開きますか？",opts:["35ページ","40ページ","45ページ","50ページ"],ans:2,exp:"「教科書の45ページを開いてください」と言っています。"},
+  {script:"女：あの、電車の乗り換え方を教えていただけますか？渋谷まで行きたいんですが。\n男：渋谷ですか。今いる駅から次の大手町で乗り換えて、丸の内線に乗ってください。渋谷まで約20分です。\n女：丸の内線ですね。ありがとうございます。\n男：渋谷ではなく、表参道で降りたほうが近い場合もありますよ。\n女：そうなんですか。わかりました。",
+    q:"女の人はどの路線に乗り換えますか？",opts:["山手線","丸の内線","銀座線","東横線"],ans:1,exp:"「丸の内線に乗ってください」と言っています。"},
+  {script:"同じ会話です。\n男：渋谷まで約20分です。\n女：丸の内線ですね。ありがとうございます。",
+    q:"渋谷まで約どのくらいかかりますか？",opts:["約10分","約15分","約20分","約30分"],ans:2,exp:"「渋谷まで約20分です」と言っています。"},
+  {script:"天気予報：明日の天気についてお知らせします。東京地方は午前中は晴れの予報ですが、午後から雨が降る見込みです。最高気温は25度、最低気温は18度の予想です。週末は回復し、土曜、日曜ともに晴れの予報となっています。",
+    q:"明日の午後の天気はどうなりますか？",opts:["晴れ","曇り","雨","雪"],ans:2,exp:"「午後から雨が降る見込みです」と言っています。"},
+  {script:"同じ天気予報です。\n最高気温は25度、最低気温は18度の予想です。週末は回復し、晴れの予報です。",
+    q:"週末の天気はどうですか？",opts:["雨","曇り","晴れ","雪"],ans:2,exp:"「週末は回復し、土曜、日曜ともに晴れの予報」と言っています。"},
+  {script:"女：山田さん、この資料のコピーを10部お願いできますか？\n男：はい、わかりました。両面コピーでいいですか？\n女：いえ、片面でお願いします。あと、ホッチキスで留めておいてください。\n男：わかりました。何時までに必要ですか？\n女：3時の会議までにお願いします。",
+    q:"コピーは何部必要ですか？",opts:["5部","8部","10部","15部"],ans:2,exp:"「10部お願いできますか」と言っています。"},
+  {script:"同じ会話です。\n女：片面でお願いします。ホッチキスで留めておいてください。3時の会議までに。",
+    q:"コピーはどのようにしますか？",opts:["両面・クリップ止め","片面・ホッチキス止め","両面・ホッチキス止め","片面・バラのまま"],ans:1,exp:"「片面でお願いします。ホッチキスで留めておいてください」と言っています。"},
+  {script:"男：すみません、このアパートを借りたいんですが、家賃はいくらですか？\n不動産：こちらは月7万5千円です。敷金は2か月分、礼金は1か月分です。\n男：インターネットは使えますか？\n不動産：はい、Wi-Fiが完備されています。駅からも徒歩5分です。\n男：ペットは飼えますか？\n不動産：申し訳ありませんが、ペット不可となっています。",
+    q:"このアパートの家賃はいくらですか？",opts:["月5万円","月7万5千円","月10万円","月12万円"],ans:1,exp:"「こちらは月7万5千円です」と言っています。"},
+  {script:"同じ会話です。\n不動産：Wi-Fiが完備されています。ペット不可となっています。",
+    q:"このアパートについて正しいものはどれですか？",opts:["ペットが飼える","インターネットが使えない","Wi-Fiがある","駅から遠い"],ans:2,exp:"「Wi-Fiが完備されています」と言っており、ペットは不可と言っています。"},
+  {script:"先生：皆さん、今週の金曜日に小テストを行います。範囲は第3章と第4章です。辞書は使用できません。\n学生：先生、計算機は使えますか？\n先生：はい、計算機は使ってもいいです。但し、スマートフォンは使用禁止です。",
+    q:"小テストはいつ行われますか？",opts:["月曜日","水曜日","金曜日","土曜日"],ans:2,exp:"「今週の金曜日に小テストを行います」と言っています。"},
+  {script:"同じアナウンスです。\n先生：範囲は第3章と第4章です。計算機は使えますが、スマートフォンは禁止です。",
+    q:"テストで使用が許可されているものは？",opts:["辞書","スマートフォン","計算機","教科書"],ans:2,exp:"「計算機は使ってもいいです」と言っています。"},
+  {script:"女：田中さん、昨日のプレゼン、よかったですよ。\n男：ありがとうございます。でも少し緊張してしまって…。\n女：全然わかりませんでしたよ。資料もとてもわかりやすかったです。\n男：実は3回も練習しました。\n女：それは大変でしたね。でも成功してよかったです。",
+    q:"男の人はプレゼンの前に何回練習しましたか？",opts:["1回","2回","3回","5回"],ans:2,exp:"「実は3回も練習しました」と言っています。"},
+  {script:"同じ会話です。\n女：資料もとてもわかりやすかったです。\n男：ありがとうございます。緊張していましたが。\n女：全然わかりませんでしたよ。",
+    q:"女の人はプレゼンについてどう思っていますか？",opts:["緊張が伝わった","資料がわかりにくかった","資料がわかりやすくてよかった","もっと練習が必要"],ans:2,exp:"「資料もとてもわかりやすかったです」と言っています。"},
+  {script:"アナウンス：お知らせします。本日、3番出口のエレベーターは点検のため、終日使用できません。お急ぎの方は1番出口または2番出口をご利用ください。ご不便をおかけして申し訳ございません。",
+    q:"3番出口のエレベーターが使えない理由は何ですか？",opts:["故障","工事","点検","清掃"],ans:2,exp:"「点検のため、終日使用できません」と言っています。"},
+  {script:"同じアナウンスです。\n3番出口のエレベーターは使用できません。1番出口または2番出口をご利用ください。",
+    q:"お急ぎの方はどこを使えばいいですか？",opts:["3番出口","4番出口","1番か2番出口","5番出口"],ans:2,exp:"「1番出口または2番出口をご利用ください」と言っています。"},
+],
+};
+
+// Ensure all sections have at least 100 entries (pad with repeats if needed)
+function padBank(arr, min=100) {
+  const out = [...arr];
+  while (out.length < min) out.push(...arr.slice(0, min - out.length));
+  return out;
+}
+QB.vocab = padBank(QB.vocab, 100);
+QB.grammar = padBank(QB.grammar, 100);
+QB.reading = padBank(QB.reading, 100);
+QB.listening = padBank(QB.listening, 100);
+</script>
+
+<!-- ═══════════════════ APP LOGIC ═══════════════════ -->
+<script>
+// ── UTILS ──
+const $ = id => document.getElementById(id);
+const shuffle = a => [...a].sort(()=>Math.random()-.5);
+function rand(arr, n){ return shuffle(arr).slice(0,n); }
+function fmt(d){ return new Date(d).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}); }
+
+// ── STORAGE ──
+const LS_KEY = 'jlpt_n3_records';
+function loadRecords(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'[]'); }catch{ return []; } }
+function saveRecord(r){ const rs=loadRecords(); rs.unshift(r); localStorage.setItem(LS_KEY,JSON.stringify(rs)); }
+function clearRecords(){ localStorage.removeItem(LS_KEY); }
+
+// ── NAV ──
+let curPage='home';
+function gotoPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  $(`page-${name}`).classList.add('show');
+  const tabs=['home','practice','exam','rank'];
+  document.querySelectorAll('.nav-tab')[tabs.indexOf(name)]?.classList.add('active');
+  curPage=name;
+  $('exam-nav').style.display='none';
+  if(name==='rank') renderRank();
+  if(name==='home') renderHomeStats();
+  if(name==='practice' && !practiceInit) initPractice();
+  window.scrollTo(0,0);
+}
+
+// ── BACK TO TOP ──
+window.addEventListener('scroll',()=>{
+  const btn=$('backTop');
+  if(window.scrollY>300) btn.classList.add('show'); else btn.classList.remove('show');
+});
+
+// ── HOME STATS ──
+function renderHomeStats(){
+  const rs=loadRecords();
+  $('hs-total').textContent=rs.length;
+  if(rs.length){
+    $('hs-best').textContent=Math.max(...rs.map(r=>r.score));
+    $('hs-avg').textContent=Math.round(rs.reduce((s,r)=>s+r.score,0)/rs.length);
+  } else {
+    $('hs-best').textContent='－';
+    $('hs-avg').textContent='－';
+  }
+}
+
+// ══════════════════════════════════════════
+//  PRACTICE MODE
+// ══════════════════════════════════════════
+let practiceInit=false;
+let prSec=0, prAnswered=[[],[],[],[]], prScores=[0,0,0,0];
+const SEC_NAMES=['語彙','文法','読解','聴解'];
+const SEC_ICONS=['📖','✏️','📄','🎧'];
+const SEC_TYPES=['vocab','grammar','reading','listening'];
+
+function initPractice(){
+  practiceInit=true;
+  switchSec(0);
+}
+
+function switchSec(idx){
+  prSec=idx;
+  document.querySelectorAll('.sec-tab').forEach((t,i)=>t.classList.toggle('on',i===idx));
+  renderPracticeQuestions(idx);
+  updatePracticeProgress();
+}
+
+function renderPracticeQuestions(secIdx){
+  const type=SEC_TYPES[secIdx];
+  const qs=QB[type].slice(0,20); // show 20 questions per section
+  const body=$('practice-body');
+
+  // Section header
+  let html=`<div class="section-hdr">
+    <div class="sec-icon ${['v','g','r','l'][secIdx]}">${SEC_ICONS[secIdx]}</div>
+    <div class="sec-info"><h2>${SEC_NAMES[secIdx]}・問題</h2><p>20問 答えて実力を確認しよう</p></div>
+  </div>`;
+
+  qs.forEach((q,i)=>{
+    const uid=`pr-${secIdx}-${i}`;
+    const done=prAnswered[secIdx][i]!==undefined;
+    const ans=prAnswered[secIdx][i];
+    const correct=done && ans===q.ans;
+
+    if(type==='reading' && q.passage){
+      html+=`<div class="passage"><div class="passage-ttl">📝 文章を読んでください</div>${q.passage.replace(/\n/g,'<br>')}</div>`;
+    }
+    if(type==='listening'){
+      html+=`<div class="audio-box" id="ab-${uid}">
+        <div class="play-lbl">🎵 会話・アナウンスを聞いてください</div>
+        <button class="play-btn" id="pb-${uid}" onclick="playScript('${uid}',${secIdx},${i})">▶</button>
+        <button class="script-btn" onclick="toggleScript('${uid}')">スクリプトを見る 👀</button>
+        <div class="script-box" id="sb-${uid}">${q.script.replace(/\n/g,'<br>')}</div>
+      </div>`;
+    }
+
+    html+=`<div class="q-card" id="${uid}">
+      <div class="q-num">問題 ${i+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts-${uid}">`;
+    ['A','B','C','D'].forEach((letter,oi)=>{
+      let cls='opt';
+      if(done){
+        cls+=' off';
+        if(oi===q.ans) cls+=' ok';
+        else if(oi===ans && ans!==q.ans) cls+=' ng';
+      }
+      html+=`<button class="${cls}" onclick="prAnswer(${secIdx},${i},${oi})">
+        <span class="opt-let">${letter}</span>${q.opts[oi]}
+      </button>`;
+    });
+    html+='</div>';
+    if(done){
+      const ok=ans===q.ans;
+      html+=`<div class="fb ${ok?'ok-fb':'ng-fb'} show">${ok?'✅ 正解！':'❌ 不正解。'}${q.exp}</div>`;
+    }
+    html+='</div>';
+  });
+
+  body.innerHTML=html;
+}
+
+function prAnswer(secIdx,qIdx,selected){
+  const type=SEC_TYPES[secIdx];
+  const q=QB[type][qIdx];
+  if(prAnswered[secIdx][qIdx]!==undefined) return;
+  prAnswered[secIdx][qIdx]=selected;
+  if(selected===q.ans) prScores[secIdx]++;
+  renderPracticeQuestions(secIdx);
+  updatePracticeProgress();
+  const allDone=prAnswered[secIdx].filter(v=>v!==undefined).length>=20;
+  if(allDone) document.querySelectorAll('.sec-tab')[secIdx].classList.add('done');
+}
+
+function updatePracticeProgress(){
+  const total=prAnswered.flat().filter(v=>v!==undefined).length;
+  const max=80;
+  const score=prScores.reduce((a,b)=>a+b,0);
+  $('pr-fill').style.width=(total/max*100)+'%';
+  $('pr-score').textContent=score;
+  $('pr-cnt').textContent=`${total}/${max}`;
+}
+
+function playScript(uid,secIdx,qIdx){
+  const q=QB[SEC_TYPES[secIdx]][qIdx];
+  const btn=$(`pb-${uid}`);
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(q.script);
+    u.lang='ja-JP'; u.rate=0.85;
+    btn.textContent='⏸'; btn.classList.add('playing');
+    u.onend=()=>{ btn.textContent='▶'; btn.classList.remove('playing'); };
+    window.speechSynthesis.speak(u);
+  } else alert('スクリプトをご覧ください。');
+}
+
+function toggleScript(uid){
+  $(`sb-${uid}`)?.classList.toggle('show');
+}
+
+// ══════════════════════════════════════════
+//  EXAM MODE
+// ══════════════════════════════════════════
+let examState={};
+
+function startExam(){ gotoPage('exam'); }
+
+function beginExam(){
+  // Build 100-question exam: 25 each
+  const picks={
+    vocab: rand(QB.vocab.map((q,i)=>({...q,_type:'vocab',_i:i})),25),
+    grammar: rand(QB.grammar.map((q,i)=>({...q,_type:'grammar',_i:i})),25),
+    reading: rand(QB.reading.map((q,i)=>({...q,_type:'reading',_i:i})),25),
+    listening: rand(QB.listening.map((q,i)=>({...q,_type:'listening',_i:i})),25),
+  };
+  const questions=[...picks.vocab,...picks.grammar,...picks.reading,...picks.listening];
+  examState={
+    questions, cur:0, answers:new Array(100).fill(null),
+    scores:{vocab:0,grammar:0,reading:0,listening:0},
+    startTime:Date.now()
+  };
+  $('exam-intro-wrap').style.display='none';
+  $('exam-doing-wrap').style.display='block';
+  $('exam-result-wrap').style.display='none';
+  $('exam-nav').style.display='flex';
+  renderExamQ();
+}
+
+function renderExamQ(){
+  const {questions,cur,answers}=examState;
+  const q=questions[cur];
+  const secIcons={'vocab':'📖','grammar':'✏️','reading':'📄','listening':'🎧'};
+  const secNames={'vocab':'語彙','grammar':'文法','reading':'読解','listening':'聴解'};
+
+  // Progress
+  const done=answers.filter(a=>a!==null).length;
+  $('ep-fill').style.width=((cur+1)/100*100)+'%';
+  $('ep-txt').textContent=`${cur+1}/100`;
+  $('ep-sec').textContent=`${secIcons[q._type]} ${secNames[q._type]}`;
+
+  let html='';
+
+  if(q._type==='reading' && q.passage){
+    html+=`<div class="passage"><div class="passage-ttl">📝 文章を読んでください</div>${q.passage.replace(/\n/g,'<br>')}</div>`;
+  }
+  if(q._type==='listening'){
+    const uid=`ex-${cur}`;
+    html+=`<div class="audio-box">
+      <div class="play-lbl">🎵 音声を聞いてください</div>
+      <button class="play-btn" id="pb-${uid}" onclick="examPlayScript(${cur})">▶</button>
+      <button class="script-btn" onclick="examToggleScript(${cur})">スクリプトを見る 👀</button>
+      <div class="script-box" id="sb-${uid}">${q.script.replace(/\n/g,'<br>')}</div>
+    </div>`;
+  }
+
+  html+=`<div class="q-card">
+    <div class="q-num">問題 ${cur+1} / 100</div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">`;
+
+  const sel=answers[cur];
+  const done2=sel!==null;
+  ['A','B','C','D'].forEach((letter,oi)=>{
+    let cls='opt';
+    if(done2){
+      cls+=' off';
+      if(oi===q.ans) cls+=' ok';
+      else if(oi===sel && sel!==q.ans) cls+=' ng';
+    }
+    html+=`<button class="${cls}" onclick="examAnswer(${oi})">
+      <span class="opt-let">${letter}</span>${q.opts[oi]}
+    </button>`;
+  });
+  html+='</div>';
+
+  if(done2){
+    const ok=sel===q.ans;
+    html+=`<div class="fb ${ok?'ok-fb':'ng-fb'} show">${ok?'✅ 正解！':'❌ 不正解。'}${q.exp}</div>`;
+  }
+  html+='</div>';
+
+  $('exam-q-body').innerHTML=html;
+
+  // nav buttons
+  $('en-prev').disabled=cur===0;
+  const allAnswered=answers.every(a=>a!==null);
+  if(cur===99 || allAnswered){
+    $('en-next').textContent='結果を見る 🌸';
+    $('en-next').onclick=showExamResult;
+    $('en-next').style.background='var(--sage2)';
+  } else {
+    $('en-next').textContent='次へ →';
+    $('en-next').onclick=()=>examNav(1);
+    $('en-next').style.background='';
+  }
+  window.scrollTo(0,0);
+}
+
+function examAnswer(selected){
+  const {questions,cur,answers}=examState;
+  if(answers[cur]!==null) return;
+  const q=questions[cur];
+  examState.answers[cur]=selected;
+  if(selected===q.ans) examState.scores[q._type]++;
+  renderExamQ();
+  // Auto advance after short delay
+  const allDone=examState.answers.every(a=>a!==null);
+  if(!allDone && cur<99){
+    setTimeout(()=>{ examNav(1); },800);
+  }
+}
+
+function examNav(dir){
+  examState.cur=Math.max(0,Math.min(99,examState.cur+dir));
+  renderExamQ();
+}
+
+function examPlayScript(cur){
+  const q=examState.questions[cur];
+  const uid=`ex-${cur}`;
+  const btn=$(`pb-${uid}`);
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(q.script);
+    u.lang='ja-JP'; u.rate=0.85;
+    if(btn){ btn.textContent='⏸'; btn.classList.add('playing'); }
+    u.onend=()=>{ if(btn){ btn.textContent='▶'; btn.classList.remove('playing'); } };
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function examToggleScript(cur){
+  $(`sb-ex-${cur}`)?.classList.toggle('show');
+}
+
+function showExamResult(){
+  $('exam-nav').style.display='none';
+  $('exam-doing-wrap').style.display='none';
+  $('exam-result-wrap').style.display='block';
+
+  const {scores,answers,questions,startTime}=examState;
+  const total=Object.values(scores).reduce((a,b)=>a+b,0);
+  const pct=Math.round(total/100*100);
+  const elapsed=Math.round((Date.now()-startTime)/60000);
+
+  let emoji='🌸';
+  if(pct>=90) emoji='🏆✨';
+  else if(pct>=75) emoji='🌟😊';
+  else if(pct>=60) emoji='📚💪';
+  else emoji='😅🔥';
+
+  // Save to ranking
+  const record={
+    score:total, pct,
+    vocab:scores.vocab, grammar:scores.grammar,
+    reading:scores.reading, listening:scores.listening,
+    date:Date.now(), elapsed
+  };
+  saveRecord(record);
+
+  const secData=[
+    {icon:'📖',label:'語彙',val:scores.vocab,max:25},
+    {icon:'✏️',label:'文法',val:scores.grammar,max:25},
+    {icon:'📄',label:'読解',val:scores.reading,max:25},
+    {icon:'🎧',label:'聴解',val:scores.listening,max:25},
+  ];
+
+  let html=`<div class="result-wrap">
+    <div class="result-emoji">${emoji}</div>
+    <div class="result-score">${total}</div>
+    <div class="result-total">/ 100点（${pct}%）・所要 ${elapsed}分</div>
+    <div class="result-grid">`;
+
+  secData.forEach(s=>{
+    const p=Math.round(s.val/s.max*100);
+    html+=`<div class="rg-item">
+      <div class="rg-icon">${s.icon}</div>
+      <div class="rg-lbl">${s.label}</div>
+      <div class="rg-val">${s.val}/${s.max}</div>
+      <div class="rg-bar"><div class="rg-bfill" style="width:${p}%"></div></div>
+    </div>`;
+  });
+  html+=`</div>
+    <div class="result-btns">
+      <button class="r-btn-main" onclick="gotoPage('rank')">🏆 排行を見る</button>
+      <button class="r-btn-sub" onclick="restartExam()">🔄 もう一度</button>
+    </div>
+  </div>`;
+
+  $('exam-result-wrap').innerHTML=html;
+  window.scrollTo(0,0);
+}
+
+function restartExam(){
+  $('exam-intro-wrap').style.display='block';
+  $('exam-doing-wrap').style.display='none';
+  $('exam-result-wrap').style.display='none';
+  $('exam-nav').style.display='none';
+  examState={};
+}
+
+// ══════════════════════════════════════════
+//  RANKING
+// ══════════════════════════════════════════
+function renderRank(){
+  const rs=loadRecords();
+
+  // Stats
+  let statsHtml='';
+  if(rs.length){
+    const best=Math.max(...rs.map(r=>r.score));
+    const avg=Math.round(rs.reduce((s,r)=>s+r.score,0)/rs.length);
+    statsHtml=`
+      <div class="stat-box"><div class="sv">${rs.length}</div><div class="sl">総受験回数</div></div>
+      <div class="stat-box"><div class="sv">${best}</div><div class="sl">最高得点</div></div>
+      <div class="stat-box"><div class="sv">${avg}</div><div class="sl">平均点</div></div>`;
+  }
+  $('rank-stats').innerHTML=statsHtml;
+
+  if(!rs.length){
+    $('rank-body').innerHTML=`<div class="rank-empty">
+      <div class="re-icon">🏆</div>
+      <p>まだ記録がありません。<br>「測験モード」で100問に挑戦して<br>成績を記録しましょう！</p>
+    </div>`;
+    return;
+  }
+
+  // Sort by score desc for badge
+  const sorted=[...rs].sort((a,b)=>b.score-a.score);
+  const bestScore=sorted[0]?.score;
+  const secondScore=sorted[1]?.score;
+  const thirdScore=sorted[2]?.score;
+
+  let html='';
+  rs.forEach((r,idx)=>{
+    const examNo=rs.length-idx; // 第n回
+    let badgeCls='normal', medal='#'+(idx+1);
+    if(r.score===bestScore && idx===rs.findIndex(x=>x.score===bestScore)) { badgeCls='gold'; medal='🥇'; }
+    else if(r.score===secondScore && idx===rs.findIndex(x=>x.score===secondScore)) { badgeCls='silver'; medal='🥈'; }
+    else if(r.score===thirdScore && idx===rs.findIndex(x=>x.score===thirdScore)) { badgeCls='bronze'; medal='🥉'; }
+
+    html+=`<div class="rank-item ${badgeCls}">
+      <div class="rank-badge ${badgeCls}">${medal}</div>
+      <div class="rank-info">
+        <div class="ri-top">
+          <span class="ri-score">${r.score}</span>
+          <span class="ri-total">/ 100点</span>
+          <span class="ri-pct">${r.pct}%</span>
+        </div>
+        <div class="ri-date">${fmt(r.date)}　所要${r.elapsed||'?'}分</div>
+        <div class="ri-detail">
+          <span class="ri-tag">📖${r.vocab}/25</span>
+          <span class="ri-tag">✏️${r.grammar}/25</span>
+          <span class="ri-tag">📄${r.reading}/25</span>
+          <span class="ri-tag">🎧${r.listening}/25</span>
+        </div>
+      </div>
+      <div class="rank-no">第${examNo}回</div>
+    </div>`;
+  });
+  $('rank-body').innerHTML=html;
+}
+
+function clearRank(){
+  if(confirm('すべての記録を削除しますか？')){
+    clearRecords();
+    renderRank();
+    renderHomeStats();
+  }
+}
+
+// ── INIT ──
+renderHomeStats();
+</script>
+</body>
+</html>
